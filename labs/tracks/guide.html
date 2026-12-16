@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthetic tracks lab | OSI induction course</title>
+<style>
+body{max-width:56rem;margin:0 auto;padding:1.5rem;font:1rem/1.6 system-ui,sans-serif;background:#0f172a;color:#e2e8f0}
+h1,h2,h3{color:#f8fafc;line-height:1.25;margin-top:1.6em}
+a{color:#93c5fd} code,pre{font-family:ui-monospace,monospace}
+code{background:#334155;border-radius:.2rem;padding:.1rem .25rem;overflow-wrap:anywhere}
+pre{background:#1e293b;border:1px solid #475569;border-radius:.5rem;padding:1rem;overflow:auto}
+pre code{padding:0;background:none;overflow-wrap:normal} li{margin:.5rem 0}
+</style></head><body>
+<p><a href="../../index.html">← Back to the course</a></p>
+<h1>Hands-on lab: explore synthetic model tracks</h1>
+<p>This lab runs <strong>real Python</strong> in a terminal on a NOAA workstation; it does not
+use the course's browser simulator. Once the files are on the workstation, the
+analysis itself needs no bucket access, real NOAA data, or model weights.
+Allow about 30 minutes. Starting a workstation may incur project costs.</p>
+<p>The fabricated JSON resembles the supplied model output: <code>images</code> link frame
+numbers to image IDs, <code>annotations</code> hold category and track IDs, bounding boxes
+and scores, and <code>categories</code> map IDs to names. We added a <code>videos</code> list and
+<code>video_id</code> references for the documented Optics KWCOCO reader; the provided
+example did not have these fields. The file names are imaginary: there are no
+actual images. The sample omits optional category keypoint metadata.</p>
+<h2>1. Get the lab onto the machine that will run it</h2>
+<p>Launch your NOAA workstation using the appropriate course Module 2 or Module 8
+guide, then open a terminal there, such as the <strong>Terminal</strong> tab in RStudio.
+This is different from the R Console, which accepts R code rather than the
+terminal commands in sections 1–3. A workstation cannot automatically see
+files on your laptop. Do not copy real data into this public repository.
+You may use another approved machine if your project permits it; the same
+commands run on Linux/macOS or Windows as noted below.</p>
+<ol>
+<li>
+<p>Make sure Git and Python 3 are available: run <code>git --version</code> and
+<code>python3 --version</code> (Linux/macOS) or <code>python --version</code> (Windows). Use
+Python 3.8 or later. If a command is not found, use your center's approved
+installation or workstation setup; do not proceed until it reports a version.</p>
+</li>
+<li>
+<p>In a directory where you are allowed to create files, run:</p>
+<pre><code class="language-text">git clone https://github.com/kelseylmartin/OSI-Induction.git
+cd OSI-Induction
+cd labs/tracks
+</code></pre>
+<p>If you already have this repository, open a terminal in its root and run
+<code>cd labs/tracks</code> instead. The clone must contain this lab; if it is missing,
+obtain the course revision containing it from the course owner.</p>
+</li>
+<li>
+<p>Confirm your location. Run <code>ls</code> (Linux/macOS) or <code>Get-ChildItem</code>
+(PowerShell). You should see <code>analyze_tracks.py</code>, <code>explore_tracks.ipynb</code>,
+and a <code>data</code> folder. All commands below assume this directory.</p>
+</li>
+</ol>
+<p>The terminal shows a prompt when it is ready. Type each command without a
+leading prompt symbol such as <code>$</code>, then press Enter. <code>cd</code> changes your current
+folder; relative paths below start from that folder on the workstation.</p>
+<h2>2. Run an actual analysis</h2>
+<p>In Linux/macOS, substitute <code>python3</code> for <code>python</code> in the following commands.
+These commands use only the Python standard library.</p>
+<ol>
+<li>
+<p>Check the command's options:</p>
+<pre><code class="language-text">python analyze_tracks.py --help
+</code></pre>
+</li>
+<li>
+<p>Validate the example and write a summary:</p>
+<pre><code class="language-text">python analyze_tracks.py data/synthetic_tracks.json
+</code></pre>
+<p>Expect <code>Validated 4 images and 7 annotations</code> and <code>7 detections in 3 track/category groups</code>. The script creates <code>output/track_summary.csv</code>.
+Open that CSV in your IDE or spreadsheet; it has one row per track and
+category, including detection count, first/last retained frame, and mean score.
+To read it in the terminal, run <code>cat output/track_summary.csv</code> in Bash or
+<code>Get-Content output/track_summary.csv</code> in PowerShell. For example, the
+track 101 row reports 3 detections across frames 1–3 with mean score 0.787.</p>
+</li>
+<li>
+<p>Compare a different threshold without overwriting the first result:</p>
+<pre><code class="language-text">python analyze_tracks.py data/synthetic_tracks.json --threshold 0.7 --output output/threshold_07.csv
+</code></pre>
+<p>Expect <code>4 detections in 2 track/category groups</code>. Open both CSVs: track 103
+is absent at 0.7, and tracks 101 and 102 each retain two detections. The
+script overwrites the chosen output file if it already exists.</p>
+</li>
+<li>
+<p>Open <code>analyze_tracks.py</code> in your editor. Find the comparison
+<code>row[&quot;score&quot;] &gt;= threshold</code> and the <code>mean_score</code> calculation. Change the
+default threshold in the <code>--threshold</code> argument from <code>0.0</code> to <code>0.5</code>, save,
+and rerun step 2. Predict the result first: it should retain 6 detections in
+2 groups. Restore <code>0.0</code> when finished. Try <code>--threshold 2</code> and observe the
+explicit error; no output is written for that invalid threshold.</p>
+</li>
+</ol>
+<p>To check the supplied script after changes, run <code>python test_analyze_tracks.py</code>
+(or <code>python3 test_analyze_tracks.py</code> on Linux/macOS).</p>
+<p>These are model predictions, not independently verified fish counts. A track
+can have multiple detections and can change category. This exercise groups
+by track <em>and</em> category; it does not deduplicate individuals across videos or
+establish that a track is a unique animal. Its validation covers the fields
+needed for this exercise, not every requirement of KWCOCO or your project.</p>
+<h2>3. Optional: explore interactively in Jupyter</h2>
+<p>You need Jupyter Notebook and a Python 3 kernel installed in the <strong>same</strong>
+environment as Python. Use an existing approved environment or ask your
+administrator how to obtain one. From <code>labs/tracks</code>, run:</p>
+<pre><code class="language-text">python -m notebook
+</code></pre>
+<p>Use <code>python3 -m notebook</code> on Linux/macOS. Open the local URL printed by
+Jupyter if it does not open automatically; when working remotely, use your
+approved workstation's Jupyter launch/port-forwarding instructions instead.
+Never share the token in that URL. In Jupyter, open <code>explore_tracks.ipynb</code>,
+choose the Python 3 kernel if prompted, and run each cell using <strong>Shift+Enter</strong>.
+Edit the threshold and track ID as directed in the notebook, then add your own
+cell. Its first cell should show <code>4 images, 7 detections</code>. To stop Jupyter,
+return to its terminal and press <strong>Ctrl+C</strong>; confirm shutdown if prompted.
+The notebook reads the same local sample as the script.</p>
+<h2>4. Optional: inspect the same sample with the Optics R package</h2>
+<p><a href="https://kelseylmartin.github.io/OSI_Model_Performance/">Optics package documentation</a>
+and <a href="https://github.com/kelseylmartin/OSI_Model_Performance/tree/main/Optics">package source</a>
+describe ingestion, threshold comparisons, plots, and reports. The package is
+under development; follow its current installation instructions and your
+organization's software rules. R and Optics are required for this section
+only. In an approved R environment, one way to install the package from the
+repository's <code>Optics</code> subdirectory is:</p>
+<pre><code class="language-r">install.packages(&quot;remotes&quot;) # only if not already installed and approved
+remotes::install_github(&quot;kelseylmartin/OSI_Model_Performance&quot;, subdir = &quot;Optics&quot;)
+</code></pre>
+<p>Installation requires network access and package dependencies. If it fails,
+check the package documentation and your administrator; the Python lab does
+not require R. In RStudio, open the project folder <code>labs/tracks</code> or set R's
+working directory to it using <strong>Session &gt; Set Working Directory &gt; Choose
+Directory</strong>. In the <strong>R Console</strong>, run:</p>
+<pre><code class="language-r">getwd()  # should end in labs/tracks
+library(Optics)
+model &lt;- read_kwcoco(&quot;data/synthetic_tracks.json&quot;)
+nrow(model@data)                       # 7
+head(model@data[, c(&quot;image_id&quot;, &quot;frame_index&quot;, &quot;category_name&quot;, &quot;score&quot;)])
+sum(model@data$score &gt;= 0.7)          # 4
+</code></pre>
+<p>These commands inspect predictions, not performance. For evaluation, obtain
+an independent human-reviewed reference, align matching video/image identifiers
+and category names, and use the package's documented
+<a href="https://kelseylmartin.github.io/OSI_Model_Performance/reference/align_counts.html"><code>align_counts()</code></a>,
+<a href="https://kelseylmartin.github.io/OSI_Model_Performance/reference/calculate_class_metrics.html"><code>calculate_precision()</code> and <code>calculate_f1()</code></a>,
+or <a href="https://kelseylmartin.github.io/OSI_Model_Performance/">threshold-summary workflow</a>.
+Check whether frame or video/MaxN grouping answers your question before aligning.
+Do not treat detections as truth.</p>
+<p>For <strong>still images</strong>, there may be no meaningful track ID or sequence. Use
+stable image identifiers and an image-level reference; the package documents
+<code>read_viame_csv(..., id_schema = &quot;image_path&quot;)</code> for a supported VIAME CSV
+layout and offers dataset-specific ice-seal helpers. Do not force independent
+images into video/MaxN analysis. Confirm the reader and comparison unit fit
+your export.</p>
+<p><strong>Before using your own JSON:</strong> the supplied example lacks <code>videos</code> and
+<code>video_id</code> references and includes category <code>keypoints</code>. It is not necessarily
+accepted unchanged by <code>read_kwcoco()</code>. With an installed development build we
+observed category keypoint arrays causing duplicated rows, so compare imported
+row counts and IDs with the source, and check package documentation/version.
+Preserve the original and consult the package maintainer on a verified adapter;
+do not silently delete metadata or use questionable imports for analysis.</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>File not found:</strong> run <code>pwd</code> in Bash or <code>Get-Location</code> in PowerShell, then
+change into <code>labs/tracks</code> before running the commands.</li>
+<li><strong>Python or Jupyter not found:</strong> select an approved environment that has it;
+Jupyter is optional for the command-line section.</li>
+<li><strong>R cannot find Optics:</strong> install it in the R library used by your current
+RStudio session, following the package and local setup guidance above.</li>
+<li><strong>Malformed JSON or invalid IDs:</strong> the Python script prints an error and exits
+instead of generating a successful summary. Start with the unmodified sample
+before adapting your own approved data.</li>
+</ul>
+<p>Course maintainers: after editing this guide, run
+<code>Rscript labs/tracks/build_guide.R</code> from the repository root to regenerate
+<code>guide.html</code>. This requires the R package <code>commonmark</code>.</p>
+
+</body></html>
