@@ -47,6 +47,7 @@
         ::-webkit-scrollbar-track { background: #1e293b; border-radius: 4px; }
         ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        #terminal-output > div { white-space: pre-wrap; }
         .prose code { color: #e2e8f0; background-color: #334155; padding: 0.2rem 0.4rem; border-radius: 0.25rem; font-family: 'Fira Code', monospace; font-size: 0.875em; }
         .prose pre { background-color: #1e293b; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; font-family: 'Fira Code', monospace; }
         .glossary-dt { font-weight: 600; color: #93c5fd; margin-top: 0.5rem; }
@@ -409,7 +410,7 @@ gcloud storage ls gs://YOUR_BUCKET_NAME/raw/</pre>
                         </dl>
                     </div>
                 `,
-                exercisePrompt: "<p><strong>Scenario:</strong> Practice reading a safe transfer sequence. These commands are only checked by this page; use real commands only after replacing the example bucket and verifying the destination. The commands run wherever your Google Cloud CLI is installed and authenticated, not automatically in a workstation.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li>Check free space in a Linux workstation terminal: <code>df -h</code></li><li>List a project-approved source prefix (replace the placeholder): <code>gcloud storage ls gs://YOUR_BUCKET_NAME/raw/</code></li><li>Create the local destination folder on that machine: <code>mkdir -p ./data</code></li><li>Copy one known sample object to it: <code>gcloud storage cp gs://YOUR_BUCKET_NAME/raw/sample.jpg ./data/sample.jpg</code></li></ol>",
+                exercisePrompt: "<p><strong>Scenario:</strong> Practice reading a safe transfer sequence. Type placeholders literally in this simulator; replace the example bucket and verify the destination only when using real commands. The commands run wherever your Google Cloud CLI is installed and authenticated, not automatically in a workstation.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li>Check free space in a Linux workstation terminal: <code>df -h</code></li><li>List a project-approved source prefix: <code>gcloud storage ls gs://YOUR_BUCKET_NAME/raw/</code></li><li>Create the local destination folder on that machine: <code>mkdir -p ./data</code></li><li>Copy one known sample object to it: <code>gcloud storage cp gs://YOUR_BUCKET_NAME/raw/sample.jpg ./data/sample.jpg</code></li></ol>",
                 terminalType: "bash",
                 expectedCommands: [/^df\s+-h$/, /^gcloud\s+storage\s+ls\s+gs:\/\/YOUR_BUCKET_NAME\/raw\/?$/, /^mkdir\s+-p\s+(?:\.\/)?data$/, /^gcloud\s+storage\s+cp\s+gs:\/\/YOUR_BUCKET_NAME\/raw\/sample\.jpg\s+(?:\.\/)?data\/sample\.jpg$/],
                 successMsg: "Practice sequence complete. In real work, confirm the CLI account, project, source object, local destination, and data-handling approval first.",
@@ -1050,7 +1051,7 @@ True_GG   |    0    |    0    |    4
                 terminalType: "python",
                 expectedCommands: [/^tp\s*,\s*fp\s*,\s*fn\s*=\s*85\s*,\s*30\s*,\s*35$/, /^p\s*,\s*r\s*=\s*tp\/\(tp\+fp\)\s*,\s*tp\/\(tp\+fn\)$/, /^print\(\s*2\s*\*\s*\(\s*[pP]\s*\*\s*[rR]\s*\)\s*\/\s*\(\s*[pP]\s*\+\s*[rR]\s*\)\s*\)$/],
                 successMsg: "Correct! The model's F1-Score for Red Snapper is roughly 0.72. Scripting these calculations allows you to process entire matrices instantly.",
-                commandOutputs: ["", "", "0.7228915662650602"],
+                commandOutputs: ["", "", "0.723404255319149"],
                 hint: "1. tp, fp, fn = 85, 30, 35 | 2. p, r = tp/(tp+fp), tp/(tp+fn) | 3. print(2 * (p * r) / (p + r))"
             },
             {
