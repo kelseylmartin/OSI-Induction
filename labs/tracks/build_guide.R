@@ -15,6 +15,8 @@ page <- c(
   '<html lang="en"><head><meta charset="utf-8">',
   '<meta name="viewport" content="width=device-width, initial-scale=1">',
   "<title>Synthetic tracks lab | OSI induction course</title>",
+  '<link rel="stylesheet" href="../../code-copy.css">',
+  '<script src="../../code-copy.js" defer></script>',
   "<style>",
   "body{max-width:56rem;margin:0 auto;padding:1.5rem;font:1rem/1.6 system-ui,sans-serif;background:#0f172a;color:#e2e8f0}",
   "h1,h2,h3{color:#f8fafc;line-height:1.25;margin-top:1.6em}",

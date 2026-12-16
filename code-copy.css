@@ -1,0 +1,61 @@
+.copy-box {
+    display: block;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0.6rem 0 1rem;
+    overflow: hidden;
+    border: 1px solid #475569;
+    border-radius: 0.5rem;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+.copy-box .copy-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.4rem 0.75rem;
+    border-bottom: 1px solid #475569;
+    font: 0.75rem/1.5 system-ui, sans-serif;
+}
+.copy-box .copy-button {
+    padding: 0.25rem 0.65rem;
+    border: 1px solid #64748b;
+    border-radius: 0.3rem;
+    background: #1e293b;
+    color: #f8fafc;
+    font: inherit;
+    cursor: pointer;
+}
+.copy-box .copy-button:hover { background: #334155; }
+.copy-box .copy-button:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+.copy-box pre, .prose .copy-box pre {
+    margin: 0;
+    padding: 0.85rem;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: #0f172a;
+    white-space: pre;
+    overflow-x: auto;
+}
+.copy-box code, .prose .copy-box code {
+    display: block;
+    padding: 0.85rem;
+    background: none;
+    color: #e2e8f0;
+    font: 0.8rem/1.6 ui-monospace, monospace;
+    white-space: pre;
+    overflow-x: auto;
+    overflow-wrap: normal;
+}
+.copy-box pre code, .prose .copy-box pre code { padding: 0; overflow: visible; }
+.copy-box code::before, .copy-box code::after { content: none; }
+.copy-box .copy-status {
+    display: block;
+    padding: 0 0.75rem;
+    color: #fde68a;
+    font: 0.75rem/1.5 system-ui, sans-serif;
+}
+.copy-box .copy-status:not(:empty) { padding-top: 0.4rem; padding-bottom: 0.4rem; }

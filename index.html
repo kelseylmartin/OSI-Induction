@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Computational Ecology: Cloud & AI Workflows</title>
+    <link rel="stylesheet" href="code-copy.css">
+    <script src="code-copy.js"></script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
     <!-- FontAwesome -->
@@ -185,12 +187,15 @@
                     <div id="active-module-content" class="hidden flex-col h-full p-6">
                         
                         <!-- Tabs -->
-                        <div class="border-b border-slate-700 mb-6 flex space-x-6 shrink-0">
+                        <div class="border-b border-slate-700 mb-6 flex flex-wrap gap-x-4 gap-y-2 shrink-0">
                             <button onclick="switchTab('learn')" id="tab-learn" class="pb-3 text-sm font-medium border-b-2 border-blue-500 text-blue-400 transition-colors">
                                 <i class="fa-solid fa-book-open mr-2"></i>Learning Material
                             </button>
+                            <button onclick="switchTab('workstation')" id="tab-workstation" class="hidden pb-3 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors">
+                                <i class="fa-solid fa-desktop mr-2"></i>Workstation setup
+                            </button>
                             <button onclick="switchTab('practice')" id="tab-practice" class="pb-3 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors">
-                                <i class="fa-solid fa-laptop-code mr-2"></i>Practice
+                                <i class="fa-solid fa-laptop-code mr-2"></i>Simulator
                             </button>
                         </div>
 
@@ -198,6 +203,7 @@
                         <div id="content-learn" class="flex-grow overflow-y-auto prose prose-invert max-w-none text-slate-300 pr-2 pb-8">
                             <!-- Injected by JS -->
                         </div>
+                        <div id="content-workstation" class="hidden flex-grow overflow-y-auto prose prose-invert max-w-none text-slate-300 pr-2 pb-8"></div>
 
                         <!-- Homework Tab -->
                         <div id="content-practice" class="flex-grow hidden flex-col min-h-0 overflow-y-auto">
@@ -347,7 +353,7 @@
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">Before the commands: terminal basics</h4>
                     <p class="mb-3 text-sm">A <strong>terminal</strong> is a window for typing commands; the <strong>shell</strong> is the program that reads them. Press Enter to run a command. The prompt, often <code>$</code> in Bash or <code>PS ...&gt;</code> in PowerShell, shows that the shell is ready; do not type the prompt itself. Commands and their results appear below it. A new prompt does not necessarily mean the command succeeded: read any error messages first.</p>
-                    <p class="mb-3 text-sm">Your <strong>working directory</strong> is the folder used to resolve relative paths. For example, <code>./data/sample.jpg</code> means the <code>sample.jpg</code> inside the <code>data</code> folder under your current directory. Run <code>pwd</code> in Bash or <code>Get-Location</code> in PowerShell to see it; use <code>cd</code> to change directories. The directory exists on the computer running that terminal, which might be your laptop, Cloud Shell, or a workstation.</p>
+                    <p class="mb-3 text-sm">Your <strong>working directory</strong> is the folder used to resolve relative paths. For example, <code>./data/sample.jpg</code> means the <code>sample.jpg</code> inside the <code>data</code> folder under your current directory. Run <code data-copy data-copy-label="Bash command">pwd</code> in Bash or <code data-copy data-copy-label="PowerShell command">Get-Location</code> in PowerShell to see it; use <code>cd</code> to change directories. The directory exists on the computer running that terminal, which might be your laptop, Cloud Shell, or a workstation.</p>
                     <p class="mb-4 text-sm">For example, <code>gcloud storage cp SOURCE DESTINATION</code> has a program (<code>gcloud</code>), a storage copy action (<code>storage cp</code>), then a source and a destination. Replace the capitalized placeholders with approved paths; they are not literal paths. Options such as <code>-r</code> modify behavior and are needed for recursive folder copies. Never paste passwords or access tokens into commands, course exercises, or shared screenshots.</p>
                     
                     <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">1. Accessing the Workstation (SSH)</h4>
@@ -370,21 +376,18 @@
                     <p class="mb-4 text-sm"><strong>If it will not launch:</strong> Check that it is started before using SSH. A GPU workstation may fail because of configuration, capacity, quota, or access; the message alone does not establish which. Record the workstation configuration and exact error without credentials and contact the workstation support team. A working RStudio workstation may already provide an IDE and not need the desktop setup: do not run a GPU desktop installation on it unless its administrator confirms it is appropriate. If a guide and your screen differ, stop and ask before changing or deleting anything.</p>
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">2. Google Cloud Storage (GCS)</h4>
-                    <p class="mb-4 text-sm">A GCS bucket stores objects addressed by <code>gs://bucket-name/path</code>; it is not a workstation folder. The Google Cloud CLI command <code>gcloud storage cp</code> copies objects between a bucket and the machine where that CLI command runs. For a local-to-bucket transfer, the local path must exist on your computer. For a bucket-to-local transfer, check the destination disk with <code>df -h</code> on Linux/macOS (or Windows storage settings) and confirm access, data handling rules, and destination before copying.</p>
-                    <pre class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4"># Run in a local terminal with Google Cloud CLI installed and approved access:
-gcloud storage cp C:/Users/you/Desktop/sample.jpg gs://YOUR_BUCKET_NAME/raw/sample.jpg
-
-# Copy from a bucket to the computer running this command:
-gcloud storage cp gs://YOUR_BUCKET_NAME/raw/sample.jpg ./sample.jpg
-
-# Copy a whole approved folder recursively (run on the intended local computer):
-gcloud storage cp -r C:/Users/you/Desktop/survey/ gs://YOUR_BUCKET_NAME/raw/survey/
-
-# Copy a bucket prefix recursively to a local destination:
-gcloud storage cp -r gs://YOUR_BUCKET_NAME/raw/survey/ C:/Users/you/Desktop/survey/
-
-# List a bucket path without copying data:
-gcloud storage ls gs://YOUR_BUCKET_NAME/raw/</pre>
+                    <p class="mb-4 text-sm">A GCS bucket stores objects addressed by <code>gs://bucket-name/path</code>; it is not a workstation folder. The Google Cloud CLI command <code>gcloud storage cp</code> copies objects between a bucket and the machine where that CLI command runs. For a local-to-bucket transfer, the local path must exist on your computer. For a bucket-to-local transfer, check the destination disk with <code data-copy data-copy-label="Linux/macOS command">df -h</code> on Linux/macOS (or Windows storage settings) and confirm access, data handling rules, and destination before copying.</p>
+                    <p class="mb-2 text-sm">Choose only the transfer you intend to run. Use a local terminal with Google Cloud CLI installed and approved access; replace the example paths first.</p>
+                    <p class="mb-2 text-sm">Copy one file from your computer to a bucket:</p>
+                    <pre data-copy-label="Local terminal - upload one file">gcloud storage cp C:/Users/you/Desktop/sample.jpg gs://YOUR_BUCKET_NAME/raw/sample.jpg</pre>
+                    <p class="mb-2 text-sm">Copy one file from a bucket to the computer running this command:</p>
+                    <pre data-copy-label="Local terminal - download one file">gcloud storage cp gs://YOUR_BUCKET_NAME/raw/sample.jpg ./sample.jpg</pre>
+                    <p class="mb-2 text-sm">Copy a whole approved folder recursively from the intended local computer:</p>
+                    <pre data-copy-label="Local terminal - upload a folder">gcloud storage cp -r C:/Users/you/Desktop/survey/ gs://YOUR_BUCKET_NAME/raw/survey/</pre>
+                    <p class="mb-2 text-sm">Copy a bucket prefix recursively to a local destination:</p>
+                    <pre data-copy-label="Local terminal - download a prefix">gcloud storage cp -r gs://YOUR_BUCKET_NAME/raw/survey/ C:/Users/you/Desktop/survey/</pre>
+                    <p class="mb-2 text-sm">List a bucket path without copying data:</p>
+                    <pre data-copy-label="Terminal - list objects only">gcloud storage ls gs://YOUR_BUCKET_NAME/raw/</pre>
                     <p class="mb-4 text-sm">Replace <code>YOUR_BUCKET_NAME</code> with a bucket your project lead has approved. In PowerShell, use a Windows path such as <code>C:\\Users\\you\\Desktop\\sample.jpg</code>. In Bash, use the path format available in that Bash environment. A command in Cloud Shell cannot read a file that exists only on your laptop. These examples copy one file; recursive copies and large transfers need a deliberate destination and enough approved space.</p>
                     <p class="mb-4 text-sm"><strong>Check the result:</strong> A successful copy should report a completed transfer; then list the destination or inspect the copied file. If you see a permission error, an unknown path, or a command-not-found message, do not assume the copy worked. Check which machine and account you are using, the approved bucket and object path, and the message; ask the resource owner for access rather than changing permissions yourself. For important datasets, follow the project's integrity-check procedure as well.</p>
 
@@ -454,7 +457,7 @@ gs://YOUR_BUCKET_NAME/raw/2026/site_01/frame_0001.jpg,frame_0001.jpg,site_01,202
                     <p class="mb-3 text-sm">A bucket is a cloud object store. Paths below are object-name prefixes that look like folders; they are not necessarily directories on a mounted workstation. Use the bucket and prefixes assigned to your center/project—do not create a new bucket or copy NOAA data to a personal one. This example follows the OSI docs' raw → staged → annotation/QA → training/evaluation → release flow; projects may use only the prefixes their approved workflow supports.</p>
                     <p class="mb-3 text-sm">Cloud storage has different forms: <strong>object storage</strong> (GCS buckets) is suited to large files and durable sharing; <strong>block storage</strong> (a persistent disk) is attached to compute for a machine's filesystem; <strong>file storage</strong> (such as a managed NFS share) exposes a shared directory to compatible machines. They solve different problems. A GCS bucket is not the workstation's disk, and a mounted file path is only an interface to the underlying storage.</p>
                     <p class="mb-4 text-sm">At intake, record camera make/model, lens, resolution and frame rate, timestamp/time zone, platform/mission ID, and relevant conditions such as depth, lighting, and turbidity. Preserve original media, check file integrity, and note any transcoding or preprocessing so later reviewers can interpret model performance.</p>
-                    <pre class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4">gs://YOUR_APPROVED_BUCKET/
+                    <pre data-no-copy class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4">gs://YOUR_APPROVED_BUCKET/
 ├── raw/          original imagery/video + source metadata (preserve)
 ├── staged/       validated copies, manifests, checksums
 ├── annotations/  reviewed labels + schema/guideline versions
@@ -546,7 +549,7 @@ releases/model_01/...            release    ←   approved weights + model card<
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">A concrete YOLO dataset example</h4>
                     <p class="mb-2 text-sm">The following is a small example layout on the machine where training runs. Every label file is plain text. For detection, one line is <code>class_id x_center y_center width height</code>; the four box values are normalized from 0 to 1 relative to image width and height. For example, <code>0 0.50 0.50 0.20 0.10</code> means class 0 and a box centered halfway across and halfway down the image. Confirm class numbering and export format with the annotation tool.</p>
-                    <pre class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4">reef-dataset/
+                    <pre data-no-copy class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4">reef-dataset/
 ├── images/
 │   ├── train/frame_001.jpg
 │   ├── val/frame_120.jpg
@@ -629,7 +632,7 @@ names:
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">3. Inference Speed & Hyperparameters</h4>
                     <p class="mb-4 text-sm"><strong>Baseline Practice:</strong> Always train a "Small" or "Nano" model first to test feasibility before burning compute on Large versions. When running inference, control your dials: the <code>conf</code> (Confidence) threshold determines how sure the model must be to output a box, and <code>iou</code> (Intersection over Union) filters out redundant overlapping boxes.</p>
-                    <p class="mb-4 text-sm">A typical Ultralytics training command is <code>yolo train data=reef.yaml model=yolo11n.pt epochs=50 imgsz=640</code>. Training may download weights and use billable compute. This is a syntax example only: do not run it on NOAA data or cloud resources until you have the approved environment, dataset path, budget, and project instructions.</p>
+                    <p class="mb-4 text-sm">A typical Ultralytics training command is <code data-copy data-copy-label="Illustrative training command - approval required">yolo train data=reef.yaml model=yolo11n.pt epochs=50 imgsz=640</code>. Training may download weights and use billable compute. This is a syntax example only: do not run it on NOAA data or cloud resources until you have the approved environment, dataset path, budget, and project instructions.</p>
                     <p class="mb-4 text-sm"><strong>Where do the starting weights come from?</strong> A <code>.pt</code> checkpoint may be an approved project release or a pretrained checkpoint supplied by a model provider. Ask your model owner for the exact approved location, version, license, and usage restrictions; some training tools automatically download a named checkpoint if it is not already present. A newly trained <code>best.pt</code> is an output from that run, not the same thing as its starting weights.</p>
                     <p class="mb-4 text-sm">Ultralytics commonly creates a local run folder such as <code>runs/detect/train/</code> (later runs may be <code>train2/</code>, etc.). Files can include <code>weights/best.pt</code> (best validation checkpoint), <code>weights/last.pt</code> (last epoch), plots, and metrics. The run folder is not automatically a cloud bucket or a Git repository; copy approved release artifacts to the documented location. Use the actual path printed by your run.</p>
                     <p class="mb-4 text-sm">An overfitting warning sign is training performance continuing to improve while validation performance stalls or worsens. Compare curves and inspect errors, but also check whether the split represents new sites/deployments. Use validation data for iteration; keep the test set untouched until the final evaluation.</p>
@@ -714,14 +717,14 @@ names:
                     
                     <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">1. Version Control (Git & Git LFS)</h4>
                     <p class="mb-4 text-sm"><strong>Git</strong> records changes to code and small text files such as configs and model cards. Use clear release identifiers instead of names like <code>model_final_v2_real.pt</code>. Model weights can be large binary files: store them in the project-approved object store or artifact repository, or use Git LFS only when the repository owner and policy support it. Do not assume every Git repository is configured for LFS, and do not commit NOAA data, credentials, or large weights to an ordinary Git repository.</p>
-                    <p class="mb-4 text-sm">Git commands operate on the repository containing your terminal's current directory, not automatically on a repository open on a different computer. In a real workstation terminal, use <code>pwd</code> and <code>git status</code> to check where you are and which changes Git sees; if it says you are not in a repository, navigate to your approved project checkout before proceeding. The simulated exercise does not inspect any real repository.</p>
+                    <p class="mb-4 text-sm">Git commands operate on the repository containing your terminal's current directory, not automatically on a repository open on a different computer. In a real workstation terminal, use <code data-copy data-copy-label="Bash command">pwd</code> and <code data-copy data-copy-label="Terminal command">git status</code> to check where you are and which changes Git sees; if it says you are not in a repository, navigate to your approved project checkout before proceeding. The simulated exercise does not inspect any real repository.</p>
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">2. Model Families vs. Model Weights</h4>
                     <p class="mb-4 text-sm">A model family (for example, a YOLO architecture) describes the design. A checkpoint such as <code>best.pt</code> stores learned parameters from one particular training run. Keep the checkpoint in an approved artifact location and record its exact URI, release/version, and checksum in the accompanying model card or release record. The metadata can be beside the artifact logically without being committed into the same Git repository.</p>
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">3. Model cards: a README for the model</h4>
                     <p class="mb-4 text-sm">A model card is a human-readable document, often <code>README.md</code> or <code>model-card.md</code>, that explains intended use, training data, evaluation, limitations, and ownership. It is not the weights file. The <a href="https://huggingface.co/docs/hub/en/model-cards" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Hugging Face model card guide</a> is a useful general template; adapt it to NOAA/project requirements and do not publish sensitive details.</p>
-                    <pre class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4">models/rockfish/0.1.0/
+                    <pre data-no-copy class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4">models/rockfish/0.1.0/
 ├── model-card.md       # purpose, data, evaluation, limits, owner
 ├── training.yaml       # settings used for this run
 ├── evaluation.csv      # reviewed summary metrics
@@ -807,7 +810,7 @@ names:
                         </ol>
                         <p class="info-note">This is an illustrative local build, not the OSI deployment procedure. It requires the complete sample application and an approved Docker environment. Do not include credentials or datasets in the build context; a container does not automatically have your files, GPU, or cloud permissions.</p>
                     </figure>
-                    <p class="mb-4 text-sm">The command <code>docker build -t optics-demo:dev .</code> uses the current folder as its build context. Copy dependency lists before frequently changed source files when useful for build caching.</p>
+                    <p class="mb-4 text-sm">The command <code data-copy data-copy-label="Illustrative Docker build command">docker build -t optics-demo:dev .</code> uses the current folder as its build context. Copy dependency lists before frequently changed source files when useful for build caching.</p>
                     <pre class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4"># Illustrative only: match Python, CUDA, and packages to the approved runtime.
 FROM python:3.11-slim
 WORKDIR /app
@@ -816,7 +819,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src/ ./src/
 CMD ["python", "-m", "src.infer"]</pre>
                     <p class="mb-4 text-sm">Build and test only in an approved development environment with non-sensitive sample data. The example needs a matching <code>requirements.txt</code> and <code>src/infer.py</code>; a Dockerfile is not a magic command list that works unchanged for every project. GPU containers also need compatible drivers/runtime and a GPU-enabled host. For the OSI model-container workflow, start from the <a href="https://source.cloud.google.com/ggn-nmfs-osi-dev-1/optics-inference-runner" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">optics-inference-runner source repository</a> and follow its current project instructions; this introductory example is not a replacement for that implementation.</p>
-                    <p class="mb-4 text-sm">To create a Dockerfile for a new approved application, open the project folder in a text editor, create a plain-text file named exactly <code>Dockerfile</code> (no extension), write instructions for that application's dependencies and entry point, and save it at the location used as the build context. Review the file and <code>.dockerignore</code> with the application owner. In that folder, <code>docker build -t optics-demo:dev .</code> builds a local image; the final dot means “use this current folder as the build context.” The example above is a template, not a complete project. Existing projects may already provide their own Dockerfile.</p>
+                    <p class="mb-4 text-sm">To create a Dockerfile for a new approved application, open the project folder in a text editor, create a plain-text file named exactly <code>Dockerfile</code> (no extension), write instructions for that application's dependencies and entry point, and save it at the location used as the build context. Review the file and <code>.dockerignore</code> with the application owner. In that folder, <code data-copy data-copy-label="Illustrative Docker build command">docker build -t optics-demo:dev .</code> builds a local image; the final dot means “use this current folder as the build context.” The example above is a template, not a complete project. Existing projects may already provide their own Dockerfile.</p>
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">2. Identity and Access Management (IAM)</h4>
                     <p class="mb-4 text-sm">Google Cloud Identity and Access Management (IAM) controls which identity can perform which action on which resource. A permission error is a signal to check the active account, project, resource, and approved access request—not to broaden permissions or use someone else's credentials. Ask the resource owner for the least-privilege role required by the approved workflow; exact roles vary by project.</p>
@@ -879,7 +882,7 @@ CMD ["python", "-m", "src.infer"]</pre>
   "model_uri": "gs://YOUR_APPROVED_BUCKET/releases/model_01/best.pt",
   "dataset_version": "release_01"
 }</pre>
-                    <p class="mb-4 text-sm">First validate the JSON syntax locally with <code>python -m json.tool pipeline-config.json</code>. This catches missing commas and unquoted strings; it does not validate permissions, bucket contents, model compatibility, or whether the keys match a DAG. The <a href="https://docs.google.com/document/d/1f9GYO564yCH4Z6yofDLJ6ti4yBlv-KtBCfPvIAzBunc/edit?tab=t.0#heading=h.9nfu7k9muaju" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Airflow &amp; Cloud Batch Optics Pipeline user guide</a> is linked here so you can find access and run instructions before reaching the resources module.</p>
+                    <p class="mb-4 text-sm">First validate the JSON syntax locally with <code data-copy data-copy-label="Terminal command">python -m json.tool pipeline-config.json</code>. This catches missing commas and unquoted strings; it does not validate permissions, bucket contents, model compatibility, or whether the keys match a DAG. The <a href="https://docs.google.com/document/d/1f9GYO564yCH4Z6yofDLJ6ti4yBlv-KtBCfPvIAzBunc/edit?tab=t.0#heading=h.9nfu7k9muaju" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Airflow &amp; Cloud Batch Optics Pipeline user guide</a> is linked here so you can find access and run instructions before reaching the resources module.</p>
 
                     <h4 class="text-xl font-bold text-white mt-8 mb-2">Common Language & Glossary</h4>
                     <div class="bg-slate-900 p-4 rounded-lg border border-slate-700">
@@ -906,9 +909,17 @@ CMD ["python", "-m", "src.infer"]</pre>
                 id: 'data-processing',
                 title: "Module 8: Model Data Processing",
                 icon: "fa-solid fa-code-branch",
-                description: "Set up an analysis environment and run a real synthetic-tracks lab with Python, Jupyter, or R.",
+                description: "Separate workstation setup, real hands-on lab, and optional browser simulator.",
                 learnContent: `
                     <h3 class="text-2xl font-bold text-white mb-4 border-b border-slate-700 pb-2">Lecture 8: Analyzing the Outputs</h3>
+                    <section class="not-prose mb-6 rounded-lg border-2 border-teal-500 bg-slate-900 p-4" aria-label="Choose your Module 8 activity">
+                        <h4 class="text-lg font-bold text-white mb-3">Three separate activities. Choose where to start.</h4>
+                        <div class="grid gap-3 text-sm">
+                            <div class="rounded border border-slate-600 p-3"><strong class="text-blue-300">1. Need a workstation? Setup only</strong><p class="my-2">Use the separate OCIO setup instructions, or Module 2 for OSI workstations. Already have an approved environment? Skip setup.</p><button type="button" onclick="switchTab('workstation')" class="rounded bg-blue-700 px-3 py-2 text-white">Open workstation setup</button></div>
+                            <div class="rounded border border-teal-600 p-3"><strong class="text-teal-300">2. Ready to run code? Real hands-on lab</strong><p class="my-2">About 30 minutes. Run Python on your approved machine using synthetic data. No bucket or model run needed. Jupyter and R are optional.</p><a href="labs/tracks/guide.html" target="_blank" rel="noopener" class="inline-block rounded bg-teal-800 px-3 py-2 text-white underline">Open real lab guide in a new tab</a></div>
+                            <div class="rounded border border-slate-600 p-3"><strong class="text-amber-300">3. Just practicing? Browser simulator</strong><p class="my-2">Optional text-only practice. It does not execute commands, need a workstation, or record completion of the real lab.</p><button type="button" onclick="switchTab('practice')" class="rounded bg-slate-700 px-3 py-2 text-white">Open simulator</button></div>
+                        </div>
+                    </section>
                     <p class="mb-4">Once your heavy AI pipelines have run, you need a comfortable environment to analyze the tabular outputs (e.g., CSVs of fish counts or trajectory JSONs). Along with the OSI workstations (see Module 2), we can use OCIO-created workstations to host our favorite IDEs directly in the cloud, allowing us to process data without downloading gigabytes to our local machines.</p>
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">Hands-on lab: analyze synthetic tracks for real</h4>
@@ -924,13 +935,20 @@ CMD ["python", "-m", "src.infer"]</pre>
                         <p class="info-note">At a 0.7 threshold, two of these three detection rows remain. Rows are not individual fish counts, and a track is not proof of a unique animal.</p>
                     </figure>
                     <ol class="list-decimal pl-5 space-y-2 mb-4 text-sm">
-                        <li>Launch your NOAA workstation using the appropriate guide in Module 2 or the access steps below. Open its terminal (for example, the Terminal tab in RStudio). Confirm Git and Python 3.8+ are installed with <code>git --version</code> and <code>python3 --version</code> on Linux/macOS, or <code>python --version</code> on Windows.</li>
-                        <li>Clone this course with <code>git clone https://github.com/kelseylmartin/OSI-Induction.git</code>, then run <code>cd OSI-Induction</code> and <code>cd labs/tracks</code>. If you already have the course repository, open its root and run <code>cd labs/tracks</code>. The checkout must contain the lab; ask the course owner for the revision if it is missing.</li>
-                        <li>Run <code>python analyze_tracks.py data/synthetic_tracks.json</code> (use <code>python3</code> on Linux/macOS). Expect 4 images, 7 detections, and 3 track/category groups. Open the generated <code>output/track_summary.csv</code> on that machine.</li>
-                        <li>Run <code>python analyze_tracks.py data/synthetic_tracks.json --threshold 0.7 --output output/threshold_07.csv</code>. Compare the two CSV files; 4 detections in 2 track/category groups remain. Try changing the script as explained in the guide.</li>
+                        <li>Launch your approved NOAA workstation using Module 2 (OSI) or the separate <button type="button" onclick="switchTab('workstation')" class="text-blue-400 underline">Workstation setup tab (OCIO)</button>. Open its terminal (for example, the Terminal tab in RStudio). Confirm Git and Python 3.8+ are installed with <code data-copy data-copy-label="Terminal command">git --version</code> and <code data-copy data-copy-label="Linux/macOS command">python3 --version</code> on Linux/macOS, or <code data-copy data-copy-label="Windows command">python --version</code> on Windows.</li>
+                        <li>Clone this course with <code data-copy data-copy-label="Terminal command">git clone https://github.com/kelseylmartin/OSI-Induction.git</code>, then run <code data-copy data-copy-label="Terminal command">cd OSI-Induction</code> and <code data-copy data-copy-label="Terminal command">cd labs/tracks</code>. If you already have the course repository, open its root and run <code data-copy data-copy-label="Terminal command">cd labs/tracks</code>. The checkout must contain the lab; ask the course owner for the revision if it is missing.</li>
+                        <li>Run <code data-copy data-copy-label="Terminal command - use python3 on Linux/macOS">python analyze_tracks.py data/synthetic_tracks.json</code> (use <code>python3</code> on Linux/macOS). Expect 4 images, 7 detections, and 3 track/category groups. Open the generated <code>output/track_summary.csv</code> on that machine.</li>
+                        <li>Run <code data-copy data-copy-label="Terminal command - use python3 on Linux/macOS">python analyze_tracks.py data/synthetic_tracks.json --threshold 0.7 --output output/threshold_07.csv</code>. Compare the two CSV files; 4 detections in 2 track/category groups remain. Try changing the script as explained in the guide.</li>
                     </ol>
                     <p class="mb-4 text-sm">The <a href="labs/tracks/guide.html" class="text-blue-400 underline hover:text-blue-300">complete lab guide</a> includes setup, troubleshooting, optional Jupyter and Optics R instructions, and explanations of the output. The lab runs without cloud credentials; the example image names are placeholders, not actual imagery. Keep real NOAA data in approved locations.</p>
-                    
+                `,
+                workstationContent: `
+                    <h3 class="text-2xl font-bold text-white mb-4 border-b border-slate-700 pb-2">Workstation setup: OCIO analysis environment</h3>
+                    <div class="not-prose mb-6 rounded-lg border-2 border-blue-500 bg-slate-900 p-4">
+                        <strong class="text-blue-300">Setup reference, not a training exercise</strong>
+                        <p class="my-2 text-sm">These instructions are for OCIO-managed workstations. For an OSI workstation, use <button type="button" onclick="selectModule(1)" class="text-blue-400 underline">Module 2: workstation instructions</button> instead. Do not follow both setup paths. Confirm the environment and costs with your project lead; skip setup if your approved environment is ready.</p>
+                        <a href="labs/tracks/guide.html" target="_blank" rel="noopener" class="inline-block rounded bg-teal-800 px-3 py-2 text-white underline">Already set up? Open the real lab in a new tab</a>
+                    </div>
                     <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">1. Accessing OCIO Workstations</h4>
                     <p class="mb-4 text-sm">Similar to the OSI workstations, you can access OCIO-managed environments for downstream data processing:</p>
                     <ol class="list-decimal pl-5 space-y-2 mb-4 text-sm">
@@ -949,7 +967,7 @@ CMD ["python", "-m", "src.infer"]</pre>
                         <li><strong>Jupyter Notebooks:</strong> Ideal for Python-based <code>pandas</code> analysis and interactive model debugging.</li>
                         <li><strong>Positron:</strong> Posit's next-generation IDE that handles both Python and R beautifully.</li>
                     </ul>
-                    <p class="mb-4 text-sm">Use the approved CLI or language client to list, copy, or read specific objects where possible. A GCS FUSE mount is an optional interface for software that requires file-like paths; it is not the bucket itself and may require a preconfigured workstation, additional setup, and compatible permissions. A successful mount does not change your current working directory. Use <code>pwd</code> and <code>ls</code> to see where you are.</p>
+                    <p class="mb-4 text-sm">Use the approved CLI or language client to list, copy, or read specific objects where possible. A GCS FUSE mount is an optional interface for software that requires file-like paths; it is not the bucket itself and may require a preconfigured workstation, additional setup, and compatible permissions. A successful mount does not change your current working directory. Use <code data-copy data-copy-label="Bash command">pwd</code> and <code data-copy data-copy-label="Bash command">ls</code> to see where you are.</p>
                     <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">3. Optional GCS FUSE mounting</h4>
 <p class="mb-4 text-sm">Mounting is optional. Do not install packages or run authentication commands from a copied snippet without your workstation administrator's instructions. If the workstation is already configured for GCS FUSE and your project requires a mount, use the approved guide. The minimal syntax below assumes that setup and permissions are already in place; it does not install software or grant access.</p>
 <p class="mb-4 text-sm">Replace both placeholders with the exact bucket and local mount path approved for your project. Do not use a personal bucket for NOAA data.</p>
@@ -960,7 +978,7 @@ mkdir -p "$MOUNT_POINT"
 gcsfuse --implicit-dirs "$BUCKET_NAME" "$MOUNT_POINT"
 mountpoint "$MOUNT_POINT"
 ls -l "$MOUNT_POINT"</code></pre>
-                    <p class="mb-4 text-sm">When you use <code>gcloud storage cp</code>, the copied file is local to the machine where the command ran; that is different from a bucket mount. If a team-approved workflow specifically requires GCS FUSE, use its maintained setup guide or a preconfigured image rather than pasting package-installation commands with <code>sudo</code>. After running the mount command in a real Bash terminal, inspect errors and run <code>mountpoint "$MOUNT_POINT"</code>: a successful check reports that the path is a mountpoint; a failure reports that it is not. Only after a successful check, <code>ls -l "$MOUNT_POINT"</code> shows accessible entries, which could be empty if no objects are visible. A mount does not change your current working directory or prove every object is available. If either check fails, stop and share the error without credentials with your administrator.</p>
+                    <p class="mb-4 text-sm">When you use <code>gcloud storage cp</code>, the copied file is local to the machine where the command ran; that is different from a bucket mount. If a team-approved workflow specifically requires GCS FUSE, use its maintained setup guide or a preconfigured image rather than pasting package-installation commands with <code>sudo</code>. After running the mount command in a real Bash terminal, inspect errors and run <code data-copy data-copy-label="Bash command - after approved mount setup">mountpoint "$MOUNT_POINT"</code>: a successful check reports that the path is a mountpoint; a failure reports that it is not. Only after a successful check, <code data-copy data-copy-label="Bash command - after a successful mount check">ls -l "$MOUNT_POINT"</code> shows accessible entries, which could be empty if no objects are visible. A mount does not change your current working directory or prove every object is available. If either check fails, stop and share the error without credentials with your administrator.</p>
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">4. Linking Your GitHub Repository</h4>
                     <p class="mb-4 text-sm">You should never write unversioned analysis scripts. To link your lab's GitHub repository to your Cloud IDE:</p>
@@ -969,6 +987,8 @@ ls -l "$MOUNT_POINT"</code></pre>
                         <li>Use <code>git clone</code> to pull down your analysis repository. Alternatively, you can open a New Project in the Project dropdown in the top-right, select Version Control, and then select Git.</li>
                         <li><strong>Authentication:</strong> A workstation is separate from your laptop and may need its own GitHub authorization. Follow your organization's approved method; never paste a token into a shared command, notebook, Dockerfile, or repository, and do not reuse private keys across machines.</li>
                     </ul>
+                    <p class="mb-4 text-sm"><strong>When finished:</strong> Stop the workstation following your center's process. Compute and attached storage may incur costs.</p>
+                    <p><a href="labs/tracks/guide.html" target="_blank" rel="noopener" class="text-teal-300 underline">Next: open the real synthetic-tracks lab in a new tab</a>. Setup and real-lab completion are not recorded by the browser simulator.</p>
                 `,
                 exercisePrompt: "<p><strong>Real hands-on lab:</strong> Follow the synthetic tracks lab directions in Learning Material or the <a href='labs/tracks/guide.html' class='text-blue-400 underline'>complete lab guide</a>. Run real Python commands, edit a script, and optionally use Jupyter or R. This simulator does not execute the lab or track its completion.</p><p class='mt-3'><strong>Optional simulator practice:</strong> Practice locating an evaluation CSV. Check the current folder, list the example prefix, create a local results folder, and copy one sample object.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li><code>pwd</code></li><li><code>gcloud storage ls gs://YOUR_APPROVED_BUCKET/evaluation/</code></li><li><code>mkdir -p ./results</code></li><li><code>gcloud storage cp gs://YOUR_APPROVED_BUCKET/evaluation/summary.csv ./results/</code></li></ol><p class='mt-2 text-slate-400'>This simulator does not authenticate or copy files. Use approved locations for real operations.</p>",
                 terminalType: "bash",
@@ -1035,7 +1055,7 @@ ls -l "$MOUNT_POINT"</code></pre>
                 `,
                 exercisePrompt: `
                     <p><strong>Scenario:</strong> Looking at the Red Snapper (RS) confusion matrix below, you need to calculate the F1-Score using Python.</p>
-                    <pre class="bg-slate-800 p-3 rounded-lg text-xs my-3 font-mono border border-slate-600 text-slate-300 overflow-x-auto">
+                    <pre data-no-copy class="bg-slate-800 p-3 rounded-lg text-xs my-3 font-mono border border-slate-600 text-slate-300 overflow-x-auto">
           | Pred_RS | Pred_VS | Pred_GG
 ----------|---------|---------|---------
 True_RS   |   85    |   35    |    0
@@ -1162,6 +1182,7 @@ True_GG   |    0    |    0    |    4
                     <div class="ml-3 flex-grow">
                         <h3 class="font-semibold text-sm ${isActive ? 'text-blue-300' : 'text-slate-200'}">${mod.title}</h3>
                         <p class="text-xs text-slate-400 mt-1 line-clamp-2">${mod.description}</p>
+                        ${mod.workstationContent ? '<span class="inline-block mt-2 text-xs font-semibold text-teal-300">Setup tab + real lab guide</span>' : ''}
                     </div>
                     <div class="ml-2 flex-shrink-0">
                         ${isCompleted ? '<i class="fa-solid fa-circle-check text-green-500"></i>' : '<i class="fa-regular fa-circle text-slate-600"></i>'}
@@ -1186,6 +1207,10 @@ True_GG   |    0    |    0    |    4
             document.getElementById('active-module-content').classList.add('flex');
 
             document.getElementById('content-learn').innerHTML = mod.learnContent;
+            document.getElementById('content-learn').scrollTop = 0;
+            document.getElementById('content-workstation').innerHTML = mod.workstationContent || '';
+            document.getElementById('content-workstation').scrollTop = 0;
+            document.getElementById('tab-workstation').classList.toggle('hidden', !mod.workstationContent);
             
             // Re-render LaTeX math if MathJax is loaded
             if (window.MathJax) {
@@ -1193,6 +1218,13 @@ True_GG   |    0    |    0    |    4
             }
 
             document.getElementById('exercise-prompt').innerHTML = mod.exercisePrompt;
+            document.querySelectorAll('#exercise-prompt ol li > code:last-child').forEach((code) => {
+                code.dataset.copy = '';
+                code.dataset.copyLabel = 'Simulator command - paste one step at a time';
+            });
+            enhanceCodeExamples(document.getElementById('content-learn'));
+            enhanceCodeExamples(document.getElementById('content-workstation'));
+            enhanceCodeExamples(document.getElementById('exercise-prompt'));
             document.getElementById('terminal-type-label').innerText = mod.terminalType;
             
             resetTerminal();
@@ -1201,25 +1233,17 @@ True_GG   |    0    |    0    |    4
         }
 
         function switchTab(tabId) {
-            const learnBtn = document.getElementById('tab-learn');
-            const practiceBtn = document.getElementById('tab-practice');
-            const learnContent = document.getElementById('content-learn');
-            const practiceContent = document.getElementById('content-practice');
-
-            if (tabId === 'learn') {
-                learnBtn.className = "pb-3 text-sm font-medium border-b-2 border-blue-500 text-blue-400 transition-colors";
-                practiceBtn.className = "pb-3 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors";
-                learnContent.classList.remove('hidden');
-                practiceContent.classList.remove('flex');
-                practiceContent.classList.add('hidden');
-            } else {
-                practiceBtn.className = "pb-3 text-sm font-medium border-b-2 border-blue-500 text-blue-400 transition-colors";
-                learnBtn.className = "pb-3 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors";
-                practiceContent.classList.remove('hidden');
-                practiceContent.classList.add('flex');
-                learnContent.classList.add('hidden');
-                document.getElementById('terminal-input').focus();
-            }
+            if (tabId === 'workstation' && !courseData[currentModuleIndex].workstationContent) return;
+            ['learn', 'workstation', 'practice'].forEach((id) => {
+                const active = id === tabId;
+                const button = document.getElementById(`tab-${id}`);
+                button.className = `pb-3 text-sm font-medium border-b-2 transition-colors ${active ? 'border-blue-500 text-blue-400' : 'border-transparent text-slate-400 hover:text-slate-200'}${id === 'workstation' && !courseData[currentModuleIndex].workstationContent ? ' hidden' : ''}`;
+                button.setAttribute('aria-pressed', String(active));
+                const content = document.getElementById(`content-${id}`);
+                content.classList.toggle('hidden', !active);
+                if (id === 'practice') content.classList.toggle('flex', active);
+            });
+            if (tabId === 'practice') document.getElementById('terminal-input').focus();
         }
 
         function resetTerminal() {

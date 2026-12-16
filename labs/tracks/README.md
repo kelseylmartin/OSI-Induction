@@ -14,16 +14,16 @@ actual images. The sample omits optional category keypoint metadata.
 
 ## 1. Get the lab onto the machine that will run it
 
-Launch your NOAA workstation using the appropriate course Module 2 or Module 8
-guide, then open a terminal there, such as the **Terminal** tab in RStudio.
+Launch your NOAA workstation using Module 2 (OSI) or Module 8's separate
+**Workstation setup** tab (OCIO), then open a terminal there, such as the **Terminal** tab in RStudio.
 This is different from the R Console, which accepts R code rather than the
 terminal commands in sections 1–3. A workstation cannot automatically see
 files on your laptop. Do not copy real data into this public repository.
 You may use another approved machine if your project permits it; the same
 commands run on Linux/macOS or Windows as noted below.
 
-1. Make sure Git and Python 3 are available: run `git --version` and
-   `python3 --version` (Linux/macOS) or `python --version` (Windows). Use
+1. Make sure Git and Python 3 are available: run <code data-copy>git --version</code> and
+   <code data-copy>python3 --version</code> (Linux/macOS) or <code data-copy>python --version</code> (Windows). Use
    Python 3.8 or later. If a command is not found, use your center's approved
    installation or workstation setup; do not proceed until it reports a version.
 2. In a directory where you are allowed to create files, run:
@@ -35,9 +35,9 @@ commands run on Linux/macOS or Windows as noted below.
    ```
 
    If you already have this repository, open a terminal in its root and run
-   `cd labs/tracks` instead. The clone must contain this lab; if it is missing,
+   <code data-copy>cd labs/tracks</code> instead. The clone must contain this lab; if it is missing,
    obtain the course revision containing it from the course owner.
-3. Confirm your location. Run `ls` (Linux/macOS) or `Get-ChildItem`
+3. Confirm your location. Run <code data-copy>ls</code> (Linux/macOS) or <code data-copy>Get-ChildItem</code>
    (PowerShell). You should see `analyze_tracks.py`, `explore_tracks.ipynb`,
    and a `data` folder. All commands below assume this directory.
 
@@ -66,8 +66,8 @@ These commands use only the Python standard library.
    track/category groups`. The script creates `output/track_summary.csv`.
    Open that CSV in your IDE or spreadsheet; it has one row per track and
    category, including detection count, first/last retained frame, and mean score.
-   To read it in the terminal, run `cat output/track_summary.csv` in Bash or
-   `Get-Content output/track_summary.csv` in PowerShell. For example, the
+   To read it in the terminal, run <code data-copy>cat output/track_summary.csv</code> in Bash or
+   <code data-copy>Get-Content output/track_summary.csv</code> in PowerShell. For example, the
    track 101 row reports 3 detections across frames 1–3 with mean score 0.787.
 3. Compare a different threshold without overwriting the first result:
 
@@ -85,8 +85,8 @@ These commands use only the Python standard library.
    2 groups. Restore `0.0` when finished. Try `--threshold 2` and observe the
    explicit error; no output is written for that invalid threshold.
 
-To check the supplied script after changes, run `python test_analyze_tracks.py`
-(or `python3 test_analyze_tracks.py` on Linux/macOS).
+To check the supplied script after changes, run <code data-copy>python test_analyze_tracks.py</code>
+(or <code data-copy>python3 test_analyze_tracks.py</code> on Linux/macOS).
 
 These are model predictions, not independently verified fish counts. A track
 can have multiple detections and can change category. This exercise groups
@@ -104,7 +104,7 @@ administrator how to obtain one. From `labs/tracks`, run:
 python -m notebook
 ```
 
-Use `python3 -m notebook` on Linux/macOS. Open the local URL printed by
+Use <code data-copy>python3 -m notebook</code> on Linux/macOS. Open the local URL printed by
 Jupyter if it does not open automatically; when working remotely, use your
 approved workstation's Jupyter launch/port-forwarding instructions instead.
 Never share the token in that URL. In Jupyter, open `explore_tracks.ipynb`,
@@ -170,7 +170,7 @@ do not silently delete metadata or use questionable imports for analysis.
 
 ## Troubleshooting
 
-- **File not found:** run `pwd` in Bash or `Get-Location` in PowerShell, then
+- **File not found:** run <code data-copy>pwd</code> in Bash or <code data-copy>Get-Location</code> in PowerShell, then
   change into `labs/tracks` before running the commands.
 - **Python or Jupyter not found:** select an approved environment that has it;
   Jupyter is optional for the command-line section.
@@ -181,5 +181,5 @@ do not silently delete metadata or use questionable imports for analysis.
   before adapting your own approved data.
 
 Course maintainers: after editing this guide, run
-`Rscript labs/tracks/build_guide.R` from the repository root to regenerate
+<code data-copy>Rscript labs/tracks/build_guide.R</code> from the repository root to regenerate
 `guide.html`. This requires the R package `commonmark`.
