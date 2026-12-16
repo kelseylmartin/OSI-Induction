@@ -51,6 +51,43 @@
         .prose pre { background-color: #1e293b; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; font-family: 'Fira Code', monospace; }
         .glossary-dt { font-weight: 600; color: #93c5fd; margin-top: 0.5rem; }
         .glossary-dd { margin-left: 1rem; margin-bottom: 0.5rem; color: #cbd5e1; font-size: 0.9rem; }
+        .prose .infographic { margin: 1.25rem 0; padding: 1rem; border: 1px solid #475569; border-radius: 0.75rem; background: #0f172a; }
+        .prose .infographic figcaption { margin: 0 0 0.8rem; color: #e2e8f0; font-size: 0.95rem; font-weight: 700; }
+        .prose .info-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 0.65rem; margin: 0; padding: 0; list-style: none; }
+        .prose .info-flow > li { position: relative; margin: 0; padding: 0.8rem; min-width: 0; border: 1px solid #475569; border-radius: 0.6rem; background: #1e293b; }
+        .prose .info-flow strong { display: block; margin: 0.45rem 0 0.2rem; color: #f8fafc; line-height: 1.3; }
+        .prose .info-flow small { display: block; color: #cbd5e1; font-size: 0.8rem; line-height: 1.4; }
+        .info-badge { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border: 1px solid #2dd4bf; border-radius: 50%; color: #99f6e4; background: #134e4a; font-size: 0.85rem; font-weight: 700; }
+        .info-badge.blue { color: #bfdbfe; background: #1e3a8a; border-color: #60a5fa; }
+        .info-badge.amber { color: #fde68a; background: #78350f; border-color: #fbbf24; }
+        .info-badge.violet { color: #ddd6fe; background: #4c1d95; border-color: #a78bfa; }
+        .prose .info-note { margin: 0.75rem 0 0; color: #cbd5e1; font-size: 0.8rem; line-height: 1.45; }
+        .info-detection { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 0.65rem; }
+        .info-detection > div { padding: 0.75rem; border: 1px solid #475569; border-radius: 0.6rem; background: #1e293b; }
+        .info-detection strong { display: block; color: #f8fafc; }
+        .info-detection > div > span:not(.info-badge) { display: block; margin-top: 0.2rem; color: #cbd5e1; font-size: 0.8rem; }
+        .info-split-bar { display: flex; height: 0.8rem; overflow: hidden; margin: 0 0 0.8rem; border-radius: 999px; }
+        .info-split-bar span:nth-child(1) { width: 70%; background: #60a5fa; }
+        .info-split-bar span:nth-child(2) { width: 15%; background: #2dd4bf; }
+        .info-split-bar span:nth-child(3) { width: 15%; background: #fbbf24; }
+        .track-timeline { display: flex; align-items: center; margin: 0.2rem 0 0.8rem; padding: 0 0.75rem; }
+        .track-timeline .frame { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; flex: 0 0 2rem; border: 2px solid #60a5fa; border-radius: 50%; background: #1e3a8a; color: #fff; font-size: 0.8rem; font-weight: 700; }
+        .track-timeline .frame.filtered { border-color: #94a3b8; background: #334155; color: #cbd5e1; }
+        .track-timeline .line { height: 2px; flex: 1; background: #60a5fa; }
+        .track-timeline .line.filtered { background: #64748b; }
+        .info-sketch { display: block; width: 100%; max-height: 10rem; margin-bottom: 0.8rem; }
+        .prose .diagram-stack { margin: 0; padding: 0; list-style: none; }
+        .prose .diagram-stack > li { margin: 0; padding: 0; }
+        .diagram-box { padding: 0.85rem; border: 1px solid #475569; border-left: 4px solid #60a5fa; border-radius: 0.55rem; background: #1e293b; }
+        .diagram-box.result { border-left-color: #2dd4bf; }
+        .diagram-box.record { border-left-color: #fbbf24; }
+        .diagram-box strong { display: block; color: #f8fafc; line-height: 1.35; }
+        .diagram-box small { display: block; margin-top: 0.3rem; color: #cbd5e1; font-size: 0.85rem; line-height: 1.45; }
+        .diagram-box code, .diagram-link code { overflow-wrap: anywhere; }
+        .diagram-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.65rem; margin-top: 0.6rem; }
+        .diagram-part { min-width: 0; padding: 0.6rem; border: 1px solid #475569; border-radius: 0.4rem; background: #0f172a; }
+        .diagram-link { padding: 0.35rem 0.6rem; color: #99f6e4; font-size: 0.85rem; font-weight: 600; line-height: 1.4; }
+        .diagram-link .arrow { padding-right: 0.3rem; font-size: 1.25rem; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-blue-500/30">
@@ -82,13 +119,43 @@
                 Cloud Workstations & AI Pipelines
             </h1>
             <p class="text-lg text-slate-400 max-w-3xl mx-auto mb-6">
-                A bridge course for fishery biologists and ecologists conducting optics surveys and looking to step into the world of cloud computing. Transition from local desktop GUIs to deploying high-throughput ecological AI pipelines on Google Cloud Platform (GCP).
+                A beginner-friendly bridge for fishery biologists and ecologists entering the Optics Strategic Initiative's cloud and computer-vision workflows. Learn the ideas, files, tools, and safe handoffs behind an image-to-model pipeline before running work on real NOAA systems.
             </p>
             <div class="inline-flex items-center space-x-2 bg-slate-800 border border-slate-700 rounded-full px-4 py-2 text-sm text-slate-300">
                 <i class="fa-solid fa-triangle-exclamation text-yellow-500"></i>
-                <span>Prerequisites: Basic understanding of marine survey data. No prior CLI experience required. Must have a noaa.gov email address.</span>
+                <span>Prerequisites: Familiarity with marine survey data. No prior command-line or machine-learning experience required.</span>
             </div>
         </div>
+
+        <section class="mb-10 rounded-xl border border-blue-800/60 bg-slate-800/80 p-6 text-slate-300">
+            <h2 class="mb-3 text-xl font-bold text-white">Before you begin: what this course does (and doesn't do)</h2>
+            <p class="mb-3">The built-in terminal exercises are a <strong>browser-based simulator</strong>: they check text and show example output; they do not execute commands or access cloud resources. For real scripting, try the <a href="labs/tracks/guide.html" class="text-blue-400 underline">hands-on synthetic tracks lab</a> in Module 8 on a NOAA workstation, with an optional Jupyter notebook and R package walkthrough.</p>
+            <p class="mb-3">Commands belong in different places: your local computer's Google Cloud CLI can copy files between that computer and a bucket; Google Cloud Shell is a separate browser terminal; an SSH session or IDE terminal runs on a workstation. <strong>Cloud Storage is independent of a running workstation.</strong> Check the project, account, bucket, and permissions before any real transfer or compute job.</p>
+            <p>Start with a small, approved sample. Keep original imagery unchanged, avoid putting NOAA data or credentials in Git, and ask your project lead which bucket, workstation, model, and access process are approved for your work.</p>
+        </section>
+
+        <section class="mb-10 rounded-xl border border-slate-700 bg-slate-900/70 p-6 text-slate-300">
+            <h2 class="mb-3 text-xl font-bold text-white">New to the cloud? Start here</h2>
+            <p class="mb-3 text-sm">The <strong>cloud</strong> is a way to use computers and storage operated in a data center over a network. Google Cloud is one provider. A <strong>project</strong> groups cloud resources and settings; your account needs the appropriate permissions to use each resource. A project may also have an associated billing arrangement, so ask who approves costs before starting compute.</p>
+            <div class="grid gap-3 text-sm md:grid-cols-3">
+                <div class="rounded-lg border border-slate-700 bg-slate-800 p-4"><strong class="text-teal-300">Your computer</strong><br>Your laptop's files and programs live here. Its terminal can access those local files.</div>
+                <div class="rounded-lg border border-slate-700 bg-slate-800 p-4"><strong class="text-teal-300">Cloud Storage</strong><br>A bucket holds objects such as videos and CSVs. A <code>gs://</code> address names a cloud object or prefix, not a local file.</div>
+                <div class="rounded-lg border border-slate-700 bg-slate-800 p-4"><strong class="text-teal-300">Cloud workstation</strong><br>A separate remote computer runs programs. Starting or stopping it does not start or stop the bucket.</div>
+            </div>
+            <p class="mt-3 text-sm">All course participants have access to NOAA systems, but access to an individual bucket, workstation configuration, GPU, or pipeline can still differ by role. Confirm the resources and permissions needed for your project. A browser can display the Google Cloud console, a Cloud Shell terminal, or a workstation interface, but they are not the same computer. Cloud Shell is its own remote environment. For a transfer from your laptop, run the approved transfer tool where the source file exists: typically your laptop's terminal. Module 2 walks through these choices.</p>
+            <p class="mt-3 text-sm"><strong>Suggested route:</strong> New to these ideas? Read Modules 1–3 in order, then use Module 8's synthetic-data lab for hands-on practice before choosing the training, deployment, or evaluation modules relevant to your role. Already experienced? Jump to the module or reference you need. Simulator progress measures typed practice only; it does not certify access or completion of the real lab.</p>
+        </section>
+
+        <section class="mb-10 rounded-xl border border-slate-700 bg-slate-900/70 p-6" aria-label="Optics image-to-model workflow">
+            <h2 class="mb-4 text-xl font-bold text-white">The workflow at a glance</h2>
+            <ol class="grid grid-cols-1 gap-3 text-sm text-slate-300 sm:grid-cols-2 xl:grid-cols-4">
+                <li class="rounded-lg border border-slate-700 bg-slate-800 p-4"><strong class="text-teal-300">1. Collect &amp; preserve</strong><br>Keep source imagery and capture metadata in the approved raw location.</li>
+                <li class="rounded-lg border border-slate-700 bg-slate-800 p-4"><strong class="text-teal-300">2. Stage &amp; annotate</strong><br>Validate assets, document a manifest, apply label guidance, and review annotations.</li>
+                <li class="rounded-lg border border-slate-700 bg-slate-800 p-4"><strong class="text-teal-300">3. Train &amp; evaluate</strong><br>Prepare leakage-aware splits, train a candidate, and review per-class errors.</li>
+                <li class="rounded-lg border border-slate-700 bg-slate-800 p-4"><strong class="text-teal-300">4. Release &amp; maintain</strong><br>Document the model, publish approved artifacts, and monitor limitations over time.</li>
+            </ol>
+            <p class="mt-3 text-xs text-slate-400">Each handoff has a quality gate: completeness → annotation QA → split integrity → model acceptance → deployment readiness.</p>
+        </section>
 
         <!-- Course Content Container -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -107,8 +174,8 @@
                         <div class="inline-block p-6 rounded-full bg-slate-700/50">
                             <i class="fa-solid fa-server text-6xl text-blue-500 opacity-80 mb-2"></i>
                         </div>
-                        <h2 class="text-2xl font-bold text-slate-200">Initialize Workstation</h2>
-                        <p class="text-slate-400 max-w-md mx-auto">Select a module from the syllabus on the left to begin learning how to setup your workstations, navigate the command line, and automate your image analyses.</p>
+                        <h2 class="text-2xl font-bold text-slate-200">Start with a module</h2>
+                        <p class="text-slate-400 max-w-md mx-auto">Select a module to learn about the data, cloud tools, and model workflow. The course simulator is not connected to a workstation or cloud account.</p>
                         <button onclick="selectModule(0)" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg transition-colors shadow-lg shadow-blue-500/30">
                             Start Course
                         </button>
@@ -123,7 +190,7 @@
                                 <i class="fa-solid fa-book-open mr-2"></i>Learning Material
                             </button>
                             <button onclick="switchTab('practice')" id="tab-practice" class="pb-3 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors">
-                                <i class="fa-solid fa-laptop-code mr-2"></i>Terminal Exercise
+                                <i class="fa-solid fa-laptop-code mr-2"></i>Practice
                             </button>
                         </div>
 
@@ -133,10 +200,10 @@
                         </div>
 
                         <!-- Homework Tab -->
-                        <div id="content-practice" class="flex-grow hidden flex-col">
+                        <div id="content-practice" class="flex-grow hidden flex-col min-h-0 overflow-y-auto">
                             <div class="bg-slate-900 rounded-lg p-5 mb-4 border border-slate-700 shrink-0">
                                 <h3 class="font-semibold text-white mb-2 flex items-center text-lg">
-                                    <i class="fa-solid fa-clipboard-question mr-2 text-teal-400"></i> Field Scenario
+                                    <i class="fa-solid fa-clipboard-question mr-2 text-teal-400"></i> Practice &amp; Simulator
                                 </h3>
                                 <div id="exercise-prompt" class="text-sm text-slate-300 leading-relaxed"></div>
                             </div>
@@ -152,12 +219,13 @@
                                     <span id="terminal-type-label" class="text-xs text-slate-400 uppercase tracking-wider">bash</span>
                                 </div>
                                 <div class="p-4 flex-grow overflow-y-auto" id="terminal-output">
-                                    <div class="text-green-400 mb-2">Connected to GCP workstation instance...</div>
+                                    <div class="text-green-400 mb-2">Practice simulator ready. Commands are checked, not executed; no cloud resources are accessed.</div>
                                 </div>
                                 <div class="p-4 bg-slate-900 border-t border-slate-800 flex items-center shrink-0">
                                     <span id="terminal-prompt" class="text-blue-400 mr-2 font-bold">$</span>
                                     <input type="text" id="terminal-input" class="bg-transparent border-none outline-none text-white w-full font-mono placeholder-slate-600 focus:ring-0" placeholder="Enter command..." autocomplete="off">
                                 </div>
+                                <p class="mb-3 text-xs text-slate-400">This is not a live shell. The displayed output is an example so you can practice reading command results safely.</p>
                             </div>
 
                             <div class="flex justify-between items-center mt-auto shrink-0">
@@ -179,13 +247,13 @@
                 id: 'intro-cv',
                 title: "Module 1: How Computer Vision Works",
                 icon: "fa-solid fa-eye",
-                description: "Understand edge detection, vectors, logistic regressions, and the FAFO methodology.",
+                description: "See how image pixels, learned features, labels, and predictions fit together.",
                 learnContent: `
                     <h3 class="text-2xl font-bold text-white mb-4 border-b border-slate-700 pb-2">Lecture 1: Looking Under the Hood</h3>
                     <p class="mb-4">Before we run massive AI pipelines, it's critical to understand what the computer is actually "seeing." Computers don't see fish; they see matrices of numbers.</p>
                     
                     <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">1. Finding the Edges</h4>
-                    <p class="mb-2 text-sm">Every image is a grid of pixel intensity values (0 to 255). The first layers of a computer vision model scan this grid to find sharp mathematical contrasts. If a dark pixel sits directly next to a bright pixel, the model registers an "edge." Notice how the visual boundary of the fish becomes a steep numerical drop in the matrix:</p>
+                    <p class="mb-2 text-sm">A digital image is a grid of pixels. In a typical 8-bit RGB image, each pixel has three numbers (red, green, and blue), each from 0 to 255. A black-and-white image has one intensity value per pixel. The small grid below is an illustration of brightness values near an edge; real color images have three channels and millions of values.</p>
                     
                     <div class="flex flex-col lg:flex-row gap-6 items-center justify-center my-6 p-5 bg-slate-900/80 rounded-xl border border-slate-700 shadow-lg">
                         <!-- Macro Image -->
@@ -221,19 +289,42 @@
                         </div>
                     </div>
 
-                    <h4 class="text-lg font-semibold text-teal-300 mb-2">2. Vectors & Logistic Regression</h4>
-                    <p class="mb-4 text-sm">Once edges and shapes are mapped across multiple hidden layers, the model flattens all of this spatial data into a 1D mathematical array called a <strong>Vector</strong>. This vector is passed into a final layer—often using a Logistic Regression function (Sigmoid). This function takes the raw math and "squashes" it into a clean probability score between 0.0 and 1.0 (e.g., indicating an 85% certainty the object is a rockfish).</p>
+                    <h4 class="text-lg font-semibold text-teal-300 mb-2">2. What are the hidden layers?</h4>
+                    <p class="mb-4 text-sm">A neural network has an input, intermediate (or <strong>hidden</strong>) layers, and outputs. "Hidden" means their values are internal calculations, not extra physical layers in the image. Early layers may respond to simple patterns such as edges or color changes; later layers combine those patterns into more useful shapes and textures. Training adjusts the connections between layers so predictions better match examples with human-reviewed labels. Networks use different numbers and kinds of layers because complex tasks need several stages of feature processing; deeper is not automatically better.</p>
+                    <p class="mb-4 text-sm">Some introductory classification networks turn image features into a vector and output class scores. Object-detection models also need to preserve spatial information so they can predict <em>where</em> an object is (for example, a bounding box), as well as its class and confidence score. A confidence score is a model score, not a guarantee or necessarily a calibrated probability.</p>
 
-                    <h4 class="text-lg font-semibold text-teal-300 mb-2">3. Model Dimensions</h4>
+                    <h4 class="text-lg font-semibold text-teal-300 mb-2">3. From image to prediction</h4>
+                    <figure class="infographic">
+                        <figcaption>From pixels to a reviewed prediction</figcaption>
+                        <svg class="info-sketch" viewBox="0 0 500 150" role="img" aria-label="Illustrative fish shape in an image, enclosed by a predicted bounding box labeled fish and a score.">
+                            <rect x="2" y="2" width="496" height="146" rx="12" fill="#12364a" stroke="#475569" stroke-width="2"></rect>
+                            <path d="M92 75 C135 22 230 28 273 75 C230 122 135 128 92 75 Z" fill="#7dd3c7"></path>
+                            <path d="M273 75 L320 40 L320 110 Z" fill="#5bb5ad"></path>
+                            <circle cx="130" cy="67" r="5" fill="#0f172a"></circle>
+                            <rect x="77" y="25" width="255" height="100" rx="3" fill="none" stroke="#fbbf24" stroke-width="3"></rect>
+                            <rect x="77" y="5" width="125" height="20" rx="3" fill="#fbbf24"></rect>
+                            <text x="84" y="19" fill="#1e293b" font-size="12" font-family="sans-serif" font-weight="bold">fish · example score</text>
+                        </svg>
+                        <ol class="info-flow">
+                            <li><span class="info-badge blue" aria-hidden="true"><i class="fa-solid fa-image"></i></span><strong>1. Image</strong><small>Pixels from a camera frame.</small></li>
+                            <li><span class="info-badge violet" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span><strong>2. Learned features</strong><small>Layers combine patterns such as edges and shapes.</small></li>
+                            <li><span class="info-badge" aria-hidden="true"><i class="fa-solid fa-vector-square"></i></span><strong>3. Prediction</strong><small>A possible class, box, and confidence score.</small></li>
+                            <li><span class="info-badge amber" aria-hidden="true"><i class="fa-solid fa-user-check"></i></span><strong>4. Human review</strong><small>Inspect results before using them scientifically.</small></li>
+                        </ol>
+                        <p class="info-note">The model learns from available examples; small, distant, or poorly lit fish may be missed if they are underrepresented. A confidence score is not a guarantee.</p>
+                    </figure>
+
+                    <h4 class="text-lg font-semibold text-teal-300 mb-2">4. Model Dimensions</h4>
                     <p class="mb-4 text-sm">Models are scaled using three main dimensions: <strong>Depth</strong> (number of neural layers), <strong>Width</strong> (number of feature filters per layer), and <strong>Resolution</strong> (size of the input image). Increasing these dimensions allows the model to learn highly complex ecological traits, but it drastically increases computational load.</p>
 
-                    <h4 class="text-lg font-semibold text-teal-300 mb-2">4. FAFO: Balancing Time & Money</h4>
-                    <p class="mb-4 text-sm">Running massive, deep models on Google Cloud costs money by the hour and can take days to run. A common mantra in applied AI is <strong>FAFO (Fit All and Find Out)</strong>. Rather than immediately committing to a massive model, the best practice is to test multiple small, fast models on your data first to gauge feasibility and save your project budget.</p>
+                    <h4 class="text-lg font-semibold text-teal-300 mb-2">5. Plan a small, safe first experiment</h4>
+                    <p class="mb-4 text-sm">Cloud compute can incur costs. Start with a small, approved sample and a baseline model, agree on a budget and stopping point with your project lead, and record what you changed. Do not start a GPU workstation or training job just to complete this browser course.</p>
                 `,
-                exercisePrompt: "<p><strong>Scenario:</strong> You are evaluating the computational cost of an incoming dataset. If an image is 100x100 pixels with 3 color channels (RGB), you must flatten it into a 1D vector before processing.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li>Assign the width, height, and channels: <code>w, h, c = 100, 100, 3</code></li><li>Calculate and print the final 1D vector size: <code>print(w * h * c)</code></li></ol>",
+                exercisePrompt: "<p><strong>Scenario:</strong> Estimate how many channel values an RGB image contains. This is a pixel-count exercise, not a claim that every detection model flattens its image.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li>Set the image dimensions: <code>w, h, c = 100, 100, 3</code></li><li>Calculate the number of pixel-channel values: <code>print(w * h * c)</code></li></ol><p class='mt-2 text-slate-400'>Expected output: <code>30000</code>. In a real Python prompt, run one line at a time.</p>",
                 terminalType: "python",
                 expectedCommands: [/^[wW]\s*,\s*[hH]\s*,\s*[cC]\s*=\s*100\s*,\s*100\s*,\s*3$/, /^print\(\s*[wW]\s*\*\s*[hH]\s*\*\s*[cC]\s*\)$/],
-                successMsg: "Correct! The model processes a vector of 30,000 values for just a single low-res 100x100 image.",
+                successMsg: "You counted 30,000 pixel-channel values. Detection models generally preserve spatial structure rather than using this as their only representation.",
+                commandOutputs: ["", "30000"],
                 hint: "1. w, h, c = 100, 100, 3 | 2. print(w * h * c)"
             },
             {
@@ -243,34 +334,65 @@
                 description: "Navigate GCP workstations. Learn shell syntaxes, checking disk space, and moving video data.",
                 learnContent: `
                     <h3 class="text-2xl font-bold text-white mb-4 border-b border-slate-700 pb-2">Lecture 2: Escaping the Desktop</h3>
-                    <p class="mb-4">Ecology data (e.g., AUV stereocamera feeds) is too massive for field laptops. For moving data or training models, we can use OSI-specific workstations (link below). While GUIs exist, they are slow. The Command Line Interface (CLI) is mandatory for moving terabytes of data efficiently.</p>
+                    <figure class="infographic">
+                        <figcaption>First decide where the command and files live</figcaption>
+                        <div class="info-detection">
+                            <div><span class="info-badge blue" aria-hidden="true"><i class="fa-solid fa-laptop"></i></span><strong>Laptop terminal</strong><span>Can access files on your laptop. Use an approved CLI here to copy local files to or from a bucket.</span></div>
+                            <div><span class="info-badge" aria-hidden="true"><i class="fa-solid fa-cloud"></i></span><strong>Cloud Storage bucket</strong><span>Stores cloud objects addressed by <code>gs://</code>. Transfers do not require a running workstation.</span></div>
+                            <div><span class="info-badge violet" aria-hidden="true"><i class="fa-solid fa-terminal"></i></span><strong>Cloud Shell</strong><span>A separate remote terminal; it cannot see laptop-only files automatically.</span></div>
+                            <div><span class="info-badge amber" aria-hidden="true"><i class="fa-solid fa-desktop"></i></span><strong>Cloud workstation</strong><span>A separate computer for interactive work. SSH connects you to it after it starts.</span></div>
+                        </div>
+                        <p class="info-note">A command-line interface (CLI) runs on the computer where its terminal is open. Verify the account, permissions, source, and destination before a real transfer.</p>
+                    </figure>
+
+                    <h4 class="text-lg font-semibold text-teal-300 mb-2">Before the commands: terminal basics</h4>
+                    <p class="mb-3 text-sm">A <strong>terminal</strong> is a window for typing commands; the <strong>shell</strong> is the program that reads them. Press Enter to run a command. The prompt, often <code>$</code> in Bash or <code>PS ...&gt;</code> in PowerShell, shows that the shell is ready; do not type the prompt itself. Commands and their results appear below it. A new prompt does not necessarily mean the command succeeded: read any error messages first.</p>
+                    <p class="mb-3 text-sm">Your <strong>working directory</strong> is the folder used to resolve relative paths. For example, <code>./data/sample.jpg</code> means the <code>sample.jpg</code> inside the <code>data</code> folder under your current directory. Run <code>pwd</code> in Bash or <code>Get-Location</code> in PowerShell to see it; use <code>cd</code> to change directories. The directory exists on the computer running that terminal, which might be your laptop, Cloud Shell, or a workstation.</p>
+                    <p class="mb-4 text-sm">For example, <code>gcloud storage cp SOURCE DESTINATION</code> has a program (<code>gcloud</code>), a storage copy action (<code>storage cp</code>), then a source and a destination. Replace the capitalized placeholders with approved paths; they are not literal paths. Options such as <code>-r</code> modify behavior and are needed for recursive folder copies. Never paste passwords or access tokens into commands, course exercises, or shared screenshots.</p>
                     
                     <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">1. Accessing the Workstation (SSH)</h4>
-                    <p class="mb-4 text-sm">To access a remote workstation securely over the internet, we use Secure Shell (SSH). It uses asymmetric cryptography (public/private keys) to authenticate you without passwords. To SSH into these workstations please follow the instructions below:</p>
+                    <p class="mb-4 text-sm">Secure Shell (SSH) opens a secure terminal session on a remote computer. Follow the center's current workstation guide and use its provided connection command only after the workstation is running. Depending on the setup, SSH may use a key. If asked for a key passphrase, it unlocks that key; it is not automatically your NOAA email password. Typed passphrases often do not appear on screen. Stop and ask your administrator if the prompt differs from the approved guide.</p>
 
                     <ol class="list-decimal pl-5 space-y-2 mb-4 text-sm">
-                      <li>Click on the link to the <a href="https://console.cloud.google.com/workstations/list?inv=1&invt=Ab4l4A&project=ggn-nmfs-osi-dev-1" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">OSI-specific workstations</a></li>
+                      <li>Click on the link to the <a href="https://console.cloud.google.com/workstations/list?project=ggn-nmfs-osi-dev-1" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">OSI-specific workstations</a></li>
                             <ol class="list-[lower-alpha] pl-5 space-y-2 mb-4 text-sm">
                             <li>If you do not have access to these workstations, please fill out a <a href="https://apps-st.fisheries.noaa.gov/jira/servicedesk/customer/portal/14/user/login?destination=portal%2F14" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">JIRA Ticket</a> and specify that you need access to the OSI workstations.</li>
                             </ol>                      
                       <li>Select <strong>Create Workstation</strong></li>
-                      <li>Choose the option that best fits your needs (i.e., if training a model, choose one of the v100 workstations)</li>
+                      <li>Choose an approved configuration that fits the task. GPU configurations may be unavailable, quota-limited, or charge to a project; ask before selecting one.</li>
                       <li>Once the workstation has been created, or if already created, make sure that it has been started. Press &#9660; next to the <strong>Launch</strong> button and click <strong>Start</strong></li>
                       <li>Press &#9660; again and then select <strong>SSH</strong>. A little code window will pop-up. Copy the code</li>
-                      <li>Open your <a href="https://console.cloud.google.com/" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Command Line Interface (CLI)</a> tab and in the terminal (click on terminal icon in top right if not already open), paste the SSH code</li>
+                      <li>Run the connection command in the terminal specified by the current guide. Google Cloud Shell, Google Cloud SDK installed on your own computer, and a workstation's terminal are different environments; commands and available files differ between them.</li>
                       <li>You are now tapped into the workstation and are free to operate via the command line</li>
                       <li><strong>To get the <strong>Launch</strong> button to work and to have a user-interface. Follow the <a href="https://michaelakridge-noaa.github.io/optics-si-cloud-tools/codelabs/desktop-gpu-persistent-setup/" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Optics SI Cloud Desktop (GPU) Workstation Setup Instructions</a> created by Michael Akridge and begin on step 4</strong></li>
                     </ol>                    
-                    <p class="mb-4 text-sm"><br><br><strong>Best Practice:</strong> When you are done using the workstation, <em>shut the workstation down</em>. Cloud GPUs cost money by the hour. Do not leave them running over the weekend.</p>
+                    <p class="mb-4 text-sm"><strong>Best Practice:</strong> Stop a workstation when finished, following your center's process. Compute and attached storage may incur costs; exact billing depends on configuration and policy.</p>
+                    <p class="mb-4 text-sm"><strong>If it will not launch:</strong> Check that it is started before using SSH. A GPU workstation may fail because of configuration, capacity, quota, or access; the message alone does not establish which. Record the workstation configuration and exact error without credentials and contact the workstation support team. A working RStudio workstation may already provide an IDE and not need the desktop setup: do not run a GPU desktop installation on it unless its administrator confirms it is appropriate. If a guide and your screen differ, stop and ask before changing or deleting anything.</p>
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">2. Google Cloud Storage (GCS)</h4>
-                    <p class="mb-4 text-sm">Do not use the browser console to upload 100GB of video; it will crash. Use the Google CLI. The command <code class="bg-slate-700 px-1 rounded text-blue-300">gcloud storage cp</code> allows you to copy data directly to cloud "Buckets". <strong>Note:</strong> Always check your workstation's available disk space using the <code>df -h</code> command before downloading large bucket data to your local workstation drive.</p>
+                    <p class="mb-4 text-sm">A GCS bucket stores objects addressed by <code>gs://bucket-name/path</code>; it is not a workstation folder. The Google Cloud CLI command <code>gcloud storage cp</code> copies objects between a bucket and the machine where that CLI command runs. For a local-to-bucket transfer, the local path must exist on your computer. For a bucket-to-local transfer, check the destination disk with <code>df -h</code> on Linux/macOS (or Windows storage settings) and confirm access, data handling rules, and destination before copying.</p>
+                    <pre class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4"># Run in a local terminal with Google Cloud CLI installed and approved access:
+gcloud storage cp C:/Users/you/Desktop/sample.jpg gs://YOUR_BUCKET_NAME/raw/sample.jpg
+
+# Copy from a bucket to the computer running this command:
+gcloud storage cp gs://YOUR_BUCKET_NAME/raw/sample.jpg ./sample.jpg
+
+# Copy a whole approved folder recursively (run on the intended local computer):
+gcloud storage cp -r C:/Users/you/Desktop/survey/ gs://YOUR_BUCKET_NAME/raw/survey/
+
+# Copy a bucket prefix recursively to a local destination:
+gcloud storage cp -r gs://YOUR_BUCKET_NAME/raw/survey/ C:/Users/you/Desktop/survey/
+
+# List a bucket path without copying data:
+gcloud storage ls gs://YOUR_BUCKET_NAME/raw/</pre>
+                    <p class="mb-4 text-sm">Replace <code>YOUR_BUCKET_NAME</code> with a bucket your project lead has approved. In PowerShell, use a Windows path such as <code>C:\\Users\\you\\Desktop\\sample.jpg</code>. In Bash, use the path format available in that Bash environment. A command in Cloud Shell cannot read a file that exists only on your laptop. These examples copy one file; recursive copies and large transfers need a deliberate destination and enough approved space.</p>
+                    <p class="mb-4 text-sm"><strong>Check the result:</strong> A successful copy should report a completed transfer; then list the destination or inspect the copied file. If you see a permission error, an unknown path, or a command-not-found message, do not assume the copy worked. Check which machine and account you are using, the approved bucket and object path, and the message; ask the resource owner for access rather than changing permissions yourself. For important datasets, follow the project's integrity-check procedure as well.</p>
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">3. Shell Syntax Quirks (The Line Continuation)</h4>
                     <p class="mb-2 text-sm">When running long commands, we break them into multiple lines for readability. This trips up many biologists moving between operating systems:</p>
                     <ul class="list-disc pl-5 space-y-2 mb-4 text-sm">
                         <li><strong>Linux/Mac (Bash):</strong> Uses a backslash (<code class="bg-slate-700 px-1 rounded">\\</code>) at the end of the line.</li>
-                        <li><strong>Windows (cmd.exe):</strong> Uses a caret (<code class="bg-slate-700 px-1 rounded">^</code>). If you paste a Linux script with backslashes into a Windows prompt, it will throw errors!</li>
+                        <li><strong>Windows Command Prompt (cmd.exe):</strong> Uses a caret (<code class="bg-slate-700 px-1 rounded">^</code>) to continue a command. PowerShell uses a backtick. A copied multi-line command may fail if pasted into a different shell; begin with the exact shell named in the instructions.</li>
                     </ul>
 
                     <h4 class="text-xl font-bold text-white mt-8 mb-2">Common Language & Glossary</h4>
@@ -280,27 +402,32 @@
                             <dd class="glossary-dd">A logical container in Google Cloud Storage for storing objects (like .mp4 videos or .json files). It is not a traditional hard drive, but an object store.</dd>
                             <dt class="glossary-dt">GCP</dt>
                             <dd class="glossary-dd">Google Cloud Platform. The infrastructure provider hosting our workstations and models.</dd>
+                            <dt class="glossary-dt">Cloud Shell</dt>
+                            <dd class="glossary-dd">A temporary browser-based command-line environment in Google Cloud; it is not the same as your laptop or a workstation.</dd>
+                            <dt class="glossary-dt">SSH key passphrase</dt>
+                            <dd class="glossary-dd">A phrase that may protect the private key used by SSH. It is not necessarily an account password; follow the approved authentication guide.</dd>
                         </dl>
                     </div>
                 `,
-                exercisePrompt: "<p><strong>Scenario:</strong> You want to save local disk space by ONLY pulling <code>.mp4</code> video files from the cloud, filtering out irrelevant <code>.txt</code> or <code>.jpg</code> logs stored in the same bucket.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li>Check your workstation disk space in a human-readable format: <code>df -h</code></li><li>Preview only the .mp4 files in the bucket using a wildcard filter: <code>gcloud storage ls \"gs://fmc-bruv-bucket/*.mp4\"</code></li><li>Copy those specific files to a new local data folder: <code>gcloud storage cp \"gs://fmc-bruv-bucket/*.mp4\" ./data/</code></li></ol>",
+                exercisePrompt: "<p><strong>Scenario:</strong> Practice reading a safe transfer sequence. These commands are only checked by this page; use real commands only after replacing the example bucket and verifying the destination. The commands run wherever your Google Cloud CLI is installed and authenticated, not automatically in a workstation.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li>Check free space in a Linux workstation terminal: <code>df -h</code></li><li>List a project-approved source prefix (replace the placeholder): <code>gcloud storage ls gs://YOUR_BUCKET_NAME/raw/</code></li><li>Create the local destination folder on that machine: <code>mkdir -p ./data</code></li><li>Copy one known sample object to it: <code>gcloud storage cp gs://YOUR_BUCKET_NAME/raw/sample.jpg ./data/sample.jpg</code></li></ol>",
                 terminalType: "bash",
-                expectedCommands: [/^df\s+-h$/, /^gcloud\s+storage\s+ls\s+['"]?gs:\/\/fmc-bruv-bucket\/\*\.mp4['"]?$/, /^gcloud\s+storage\s+cp\s+['"]?gs:\/\/fmc-bruv-bucket\/\*\.mp4['"]?\s+['"]?(?:\.\/)?data\/?['"]?$/],
-                successMsg: "Transfer complete! You verified your space and securely pulled targeted data, bypassing browser limitations.",
-                hint: "1. df -h | 2. gcloud storage ls \"gs://fmc-bruv-bucket/*.mp4\" | 3. gcloud storage cp \"gs://fmc-bruv-bucket/*.mp4\" ./data/"
+                expectedCommands: [/^df\s+-h$/, /^gcloud\s+storage\s+ls\s+gs:\/\/YOUR_BUCKET_NAME\/raw\/?$/, /^mkdir\s+-p\s+(?:\.\/)?data$/, /^gcloud\s+storage\s+cp\s+gs:\/\/YOUR_BUCKET_NAME\/raw\/sample\.jpg\s+(?:\.\/)?data\/sample\.jpg$/],
+                successMsg: "Practice sequence complete. In real work, confirm the CLI account, project, source object, local destination, and data-handling approval first.",
+                commandOutputs: ["Filesystem      Size  Used Avail Use% Mounted on\\n/dev/sda1        50G   12G   36G  26% /", "gs://YOUR_BUCKET_NAME/raw/sample.jpg\\ngs://YOUR_BUCKET_NAME/raw/metadata.csv", "", "Copying gs://YOUR_BUCKET_NAME/raw/sample.jpg to file://data/sample.jpg\\nCompleted files 1/1 | 1.2 MiB"],
+                hint: "1. df -h | 2. gcloud storage ls gs://YOUR_BUCKET_NAME/raw/ | 3. mkdir -p ./data | 4. gcloud storage cp gs://YOUR_BUCKET_NAME/raw/sample.jpg ./data/sample.jpg"
             },
             {
                 id: 'data-curation',
                 title: "Module 3: Ecological Data Curation & Setup",
                 icon: "fa-solid fa-database",
-                description: "Understand KW-COCO annotations, data stratification, and how to format your files for the pipeline using FAIR principles.",
+                description: "Learn how manifests, annotations, and cloud storage paths fit together.",
                 learnContent: `
                     <h3 class="text-2xl font-bold text-white mb-4 border-b border-slate-700 pb-2">Lecture 3: The Garbage-In, Garbage-Out Principle</h3>
-                    <p class="mb-4">A model is only as good as its training data. Biologists often spend 80% of their time curating data before an AI model is ever touched. Formatting, file naming, and stratification are critical.</p>
+                    <p class="mb-4">Model work depends on careful data preparation. Confirm that imagery, metadata, labels, and file formats are complete before training; revisiting these foundations later is costly and can invalidate results.</p>
                     
-                    <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">1. COCO vs. KW-COCO & "Empty" Frames</h4>
-                    <p class="mb-2 text-sm">Most standard computer vision datasets use the <strong>COCO</strong> (Common Objects in Context) JSON format to map images to bounding box annotations. However, ecology relies heavily on video. COCO does not natively support video tracking. The Kitware-COCO (<strong>KW-COCO</strong>) extension solves this, allowing us to track individual fish across consecutive frames.</p>
-                    <p class="mb-4 text-sm"><strong>Best Practice:</strong> Explicitly include "empty" background images (coral, sand, water column) in your training data. This drastically helps the model learn what <em>not</em> to flag, filtering out false positives later.</p>
+                    <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">1. Keep source data, annotations, and training exports distinct</h4>
+                    <p class="mb-2 text-sm">Preserve original imagery in <code>raw/</code>; do not rename, overwrite, or edit the only copy. A reviewer or annotation tool creates labels, which are exported in a format such as COCO JSON, KW-COCO (a video-aware extension used by some tools), or YOLO text files. These formats are not interchangeable without conversion. Module 4 shows a YOLO example; use the format required by the specific tool or pipeline.</p>
+                    <p class="mb-4 text-sm">Include representative background-only imagery where appropriate. For object detection, an image with no target can still be useful as a negative example; document how your selected training tool represents it (for YOLO, this is commonly an empty matching label file). A missing or unreadable label is not automatically the same as a reviewed empty image.</p>
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">2. Standardized File Naming (FAIR)</h4>
                     <p class="mb-2 text-sm">To ensure your data is Findable, Accessible, Interoperable, and Reusable (FAIR), adhere to these principles:</p>
@@ -310,18 +437,62 @@
                         <li><strong>Logical Ordering:</strong> Use leading zeros (e.g., <code>01, 02... 10</code>) in object names to ensure the computer sorts your files sequentially.</li>
                     </ul>
 
-                    <h4 class="text-lg font-semibold text-teal-300 mb-2">3. The Manifest Approach</h4>
-                    <p class="mb-4 text-sm">You do not need to move your data into a single centralized OSI bucket if it is already established in your center's bucket. Instead, models use a "Manifest"—a tabular metadata file that points the AI to your data. Your manifest must contain these required fields: <em>Filename, Latitude, Longitude, Depth, Timestamp, Optical Instrument, Data Type, and Asset Reference (the cloud URL)</em>.</p>
+                    <h4 class="text-lg font-semibold text-teal-300 mb-2">3. What is a manifest?</h4>
+                    <p class="mb-3 text-sm">A manifest is a small, versioned inventory—often CSV or JSON—that tells a person or workflow what data are included and where to find them. It is not the imagery, an annotation file, or necessarily a file that trains a model by itself. A workflow may require one manifest per dataset release or run; follow that workflow's schema instead of assuming one universal OSI format. Keep the manifest beside the staged dataset or in its documented release record, and use paths the authorized workflow can access.</p>
+                    <p class="mb-2 text-sm">Here is an <strong>illustrative CSV only</strong>; confirm required column names with your project's data specification before using it. Each row represents one asset. The header names fields, and the values in the second row describe one example image.</p>
+                    <pre class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4">asset_uri,filename,site_id,observed_at_utc,depth_m,instrument,review_status
+gs://YOUR_BUCKET_NAME/raw/2026/site_01/frame_0001.jpg,frame_0001.jpg,site_01,2026-06-15T13:40:00Z,12.4,BRUV-01,not_reviewed</pre>
+                    <p class="mb-4 text-sm">A manifest can be created as a spreadsheet and exported as CSV, or generated by a script. Check that paths exist, timestamps use a stated timezone, units are recorded, and the schema version is known. Do not invent coordinates or metadata to fill blanks; record missing values according to the agreed schema.</p>
+                    <ol class="list-decimal pl-5 space-y-1 mb-4 text-sm">
+                        <li>Ask the data owner for the required columns, accepted units, allowed values, and where the completed manifest belongs.</li>
+                        <li>In a spreadsheet or approved script, make one row for each asset required by that schema. Copy each approved asset location and verified metadata into the corresponding columns; use the agreed missing-value marker when necessary.</li>
+                        <li>Export a CSV if that is the required format, open it again, and check its header, sample rows, spelling, and paths. Have the designated reviewer check it before a workflow consumes it.</li>
+                    </ol>
+                    <p class="mb-4 text-sm">A manifest header alone is not a populated inventory. Whether a pipeline reads this file, receives individual paths, or uses another catalog depends on the specific workflow; creating this example does not automatically connect it to a model.</p>
 
-                    <h4 class="text-lg font-semibold text-teal-300 mb-2">4. Bucket Architecture</h4>
-                    <p class="mb-4 text-sm">To upload data, you need an autonomous "landing bucket". When staging data for the pipeline, arrange your directories using the OSI standard:</p>
-                    <pre class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4">
-my-project-bucket/
-├── raw/
-├── staged/
-├── annotations/
-├── evaluation/
-└── archive/</pre>
+                    <h4 class="text-lg font-semibold text-teal-300 mb-2">4. Bucket and folder map</h4>
+                    <p class="mb-3 text-sm">A bucket is a cloud object store. Paths below are object-name prefixes that look like folders; they are not necessarily directories on a mounted workstation. Use the bucket and prefixes assigned to your center/project—do not create a new bucket or copy NOAA data to a personal one. This example follows the OSI docs' raw → staged → annotation/QA → training/evaluation → release flow; projects may use only the prefixes their approved workflow supports.</p>
+                    <p class="mb-3 text-sm">Cloud storage has different forms: <strong>object storage</strong> (GCS buckets) is suited to large files and durable sharing; <strong>block storage</strong> (a persistent disk) is attached to compute for a machine's filesystem; <strong>file storage</strong> (such as a managed NFS share) exposes a shared directory to compatible machines. They solve different problems. A GCS bucket is not the workstation's disk, and a mounted file path is only an interface to the underlying storage.</p>
+                    <p class="mb-4 text-sm">At intake, record camera make/model, lens, resolution and frame rate, timestamp/time zone, platform/mission ID, and relevant conditions such as depth, lighting, and turbidity. Preserve original media, check file integrity, and note any transcoding or preprocessing so later reviewers can interpret model performance.</p>
+                    <pre class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4">gs://YOUR_APPROVED_BUCKET/
+├── raw/          original imagery/video + source metadata (preserve)
+├── staged/       validated copies, manifests, checksums
+├── annotations/  reviewed labels + schema/guideline versions
+├── training/     exported train/val/test data + training config
+├── evaluation/   predictions, metrics, review notes
+├── releases/     approved model package + model card + release record
+└── archive/      retained snapshots per project policy</pre>
+                    <figure class="infographic">
+                        <figcaption>Example handoffs: from source data to a release</figcaption>
+                        <ol class="info-flow">
+                            <li><span class="info-badge blue" aria-hidden="true"><i class="fa-solid fa-camera"></i></span><strong>1. Raw → staged</strong><small>Preserve originals; check the manifest and checksums.</small></li>
+                            <li><span class="info-badge violet" aria-hidden="true"><i class="fa-solid fa-tags"></i></span><strong>2. Annotate</strong><small>Review labels and export the required format.</small></li>
+                            <li><span class="info-badge" aria-hidden="true"><i class="fa-solid fa-brain"></i></span><strong>3. Train &amp; evaluate</strong><small>Use leakage-aware splits; review predictions and metrics.</small></li>
+                            <li><span class="info-badge amber" aria-hidden="true"><i class="fa-solid fa-box-open"></i></span><strong>4. Release</strong><small>Publish approved artifacts and their model documentation.</small></li>
+                        </ol>
+                        <p class="info-note">These are handoffs, not automatic uploads. Keep lineage back to source paths. The OSI docs propose <code>gs://[bucket]/[Year]/[Region]/[Survey_ID]/[sha256_hash].[ext]</code>; check the current project specification.</p>
+                    </figure>
+                    <h4 class="text-lg font-semibold text-teal-300 mb-2">Follow one example through the handoffs</h4>
+                    <p class="mb-2 text-sm">This is a conceptual map, not a required OSI folder layout. A project may use different buckets, prefixes, schemas, or approved storage for each stage. The arrows describe handoffs, not automatic copying.</p>
+                    <pre class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4">APPROVED CLOUD OBJECTS                          WORKSTATION / CODE
+raw/survey_01/video.mp4          original   →   prepare selected frames
+staged/survey_01/manifest.csv    inventory  →   find and check assets
+annotations/survey_01/labels.json           →   reviewed labels/export
+training/release_01/...          dataset    →   reef-dataset/images/ + labels/
+                                                reef.yaml: dataset settings
+                                                training run → runs/detect/train/
+evaluation/run_01/...            results    ←   predictions + metrics, after upload
+releases/model_01/...            release    ←   approved weights + model card</pre>
+                    <p class="mb-3 text-sm">For example, the model developer may create <code>reef.yaml</code> in a local training project and produce <code>runs/detect/train/weights/best.pt</code> on the machine where training runs. Neither is placed in a bucket automatically. The dataset owner chooses approved storage and a release process; copy or publish only after approval. Module 4 shows the image, label, and YAML contents; Module 5 shows a model card; Modules 6–7 explain the Dockerfile and pipeline JSON. The OSI-specific folder names and file locations must be confirmed with your team.</p>
+                    <p class="mb-3 text-sm">For annotation QA, agree on a label schema and examples before work begins. Apply the same rule to every image, including how to label partially visible objects and background-only frames. Review a sample for missing or inconsistent labels, corrupt files, image dimensions, class balance, and annotation export quality; record the guideline version and reviewer decisions. VIAME, CVAT, and Label Studio are examples of tools—choose based on project support, video needs, collaboration, and reliable export to the required format.</p>
+                    <ul class="list-disc pl-5 space-y-1 mb-4 text-sm">
+                        <li><code>.csv</code>: rows and columns, for example an asset inventory or metric summary.</li>
+                        <li><code>.json</code>: structured records, for example COCO annotations or a pipeline configuration.</li>
+                        <li><code>.yaml</code>/<code>.yml</code>: readable settings, for example dataset paths and class names.</li>
+                        <li><code>.txt</code>: plain text; in YOLO detection, a label file contains one normalized box per line (see Module 4).</li>
+                        <li><code>.pt</code>: a PyTorch model checkpoint/weights file; it is not an image or a text configuration.</li>
+                        <li><code>Dockerfile</code>: plain-text build instructions for a container image; it belongs with application code, not in the dataset folders.</li>
+                    </ul>
 
                     <h4 class="text-xl font-bold text-white mt-8 mb-2">Common Language & Glossary</h4>
                     <div class="bg-slate-900 p-4 rounded-lg border border-slate-700">
@@ -330,14 +501,21 @@ my-project-bucket/
                             <dd class="glossary-dd">Ensuring that the Train, Val, and Test datasets contain a representative balance of metadata covariates (e.g., ensuring both deep and shallow sites are in the test set). Stratify by site or deployment, not by random frame, to avoid <strong>Data Leakage</strong>.</dd>
                             <dt class="glossary-dt">Bounding Box</dt>
                             <dd class="glossary-dd">A tight rectangle drawn around an object. Detection requires tight boxes. Classification can tolerate wider background margins.</dd>
+                            <dt class="glossary-dt">Object storage</dt>
+                            <dd class="glossary-dd">Cloud storage that saves complete objects addressed by a bucket and object path. It behaves differently from a local disk; a <code>gs://</code> path is not a local filesystem path.</dd>
+                            <dt class="glossary-dt">Checksum</dt>
+                            <dd class="glossary-dd">A calculated value used to detect whether a file changed or was copied incorrectly. It does not describe the scientific quality of the data.</dd>
+                            <dt class="glossary-dt">Data leakage</dt>
+                            <dd class="glossary-dd">Information from evaluation imagery influences training or tuning, making reported performance too optimistic. Nearby frames from the same video can be especially correlated.</dd>
                         </dl>
                     </div>
                 `,
-                exercisePrompt: "<p><strong>Scenario:</strong> Data hygiene check! You have 10,000 images, but you must ensure no field tech accidentally added spaces to the filenames before you process them.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li>Build the core OSI directory tree locally: <code>mkdir -p raw staged annotations evaluation</code></li><li>Search the raw directory for any filenames containing a space character: <code>find raw/ -name \"* *\"</code></li><li>Create an empty manifest to prep for data staging: <code>touch staged/manifest.csv</code></li></ol>",
+                exercisePrompt: "<p><strong>Scenario:</strong> In this simulated example, the local <code>raw/</code> folder already contains two files, neither with spaces in its name. Practice creating workflow folders and a manifest header. These commands do not touch GCS; on a real machine they operate in your current directory. <code>mkdir -p</code> preserves an existing folder.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li>Create folders for the workflow stages: <code>mkdir -p raw staged annotations training evaluation releases</code></li><li>Look for raw filenames with spaces: <code>find raw/ -name \"* *\"</code></li><li>Count files under raw (the pipe sends the file list to <code>wc -l</code>, which counts lines): <code>find raw/ -type f | wc -l</code></li><li>Create a CSV with a useful header (not an empty file): <code>printf 'asset_uri,filename,site_id,observed_at_utc,depth_m,instrument,review_status\\n' &gt; staged/manifest.csv</code></li><li>Read the file back to check what was written: <code>cat staged/manifest.csv</code></li></ol><p class='mt-2 text-slate-400'>A header is only a template; populate rows from verified metadata and validate against your project's schema. The <code>&gt;</code> operator overwrites an existing file in a real shell.</p>",
                 terminalType: "bash",
-                expectedCommands: [/^mkdir\s+-p\s+(?:raw\s+staged\s+annotations\s+evaluation|\{raw,staged,annotations,evaluation\})$/, /^find\s+raw\/?\s+-name\s+['"]\*\s\*['"]$/, /^touch\s+staged\/manifest\.csv$/],
-                successMsg: "Directories established and file checks passed! You are ready to populate your manifest and run the pipeline securely.",
-                hint: "1. mkdir -p raw staged annotations evaluation | 2. find raw/ -name \"* *\" | 3. touch staged/manifest.csv"
+                expectedCommands: [/^mkdir\s+-p\s+raw\s+staged\s+annotations\s+training\s+evaluation\s+releases$/, /^find\s+raw\/?\s+-name\s+['"]\*\s\*['"]$/, /^find\s+raw\/?\s+-type\s+f\s+\|\s+wc\s+-l$/, /^printf\s+['"]asset_uri,filename,site_id,observed_at_utc,depth_m,instrument,review_status\\n['"]\s+>\s+staged\/manifest\.csv$/, /^cat\s+staged\/manifest\.csv$/],
+                successMsg: "You created a local workflow skeleton and verified the CSV header. A real manifest needs project-approved fields and verified data rows.",
+                commandOutputs: ["", "", "2", "", "asset_uri,filename,site_id,observed_at_utc,depth_m,instrument,review_status"],
+                hint: "1. mkdir -p raw staged annotations training evaluation releases | 2. find raw/ -name \"* *\" | 3. find raw/ -type f | wc -l | 4. printf 'asset_uri,filename,site_id,observed_at_utc,depth_m,instrument,review_status\\n' > staged/manifest.csv | 5. cat staged/manifest.csv"
             },
             {
                 id: 'model-training',
@@ -346,23 +524,51 @@ my-project-bucket/
                 description: "Understand YOLO directory structures, model architectures, and how to choose the right model for your survey data.",
                 learnContent: `
                     <h3 class="text-2xl font-bold text-white mb-4 border-b border-slate-700 pb-2">Lecture 4: Training Your Own Model</h3>
-                    <p class="mb-4">For processing millions of frames of video, speed is paramount. While complex architectures exist, we frequently recommend YOLO (You Only Look Once) models due to their incredibly low barrier to entry and massive developer community. If an existing model doesn't work for your survey, you will need to train your own.</p>
+                    <p class="mb-4">An object-detection model predicts a class and location for each detected object. YOLO is one family of tools for this task; it is not the only option and does not remove the need for reviewed labels, testing, or scientific review. First check whether an approved model is suitable. Train a new model only when the project has a defined question, prepared data, approved compute, and a plan to evaluate it.</p>
                     
                     <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">1. Preparing Data for YOLO</h4>
                     <p class="mb-2 text-sm">YOLO requires extreme strictness regarding how your images and labels are fed into the algorithm. Note: Consider using <strong>Data Augmentation</strong> (automatically blurring, flipping, or darkening images during training) to make your model more robust to varied underwater conditions.</p>
                     <ul class="list-disc pl-5 space-y-2 mb-4 text-sm">
                         <li><strong>Video to Frames:</strong> YOLO cannot train directly on <code>.mp4</code> files. You must first extract your video into individual frame images (e.g., at 1 fps).</li>
-                        <li><strong>Filename Matching:</strong> Every image must have a corresponding text file with the exact same name (e.g., <code>cam1_frame001.jpg</code> maps to <code>cam1_frame001.txt</code>).</li>
-                        <li><strong>The Folder Split:</strong> Data must be physically separated into an <code>images/</code> folder and a <code>labels/</code> folder, each containing <code>train/</code>, <code>val/</code>, and <code>test/</code> subfolders.</li>
-                            <ol class="list-[circle] pl-5 space-y-2 mb-4 text-sm">
-                            <li><strong>Training dataset:</strong> This is the largest portion of your data (typically 70–80%). The model directly "sees" and learns from these images.</li>
-                            <li><strong>Validation dataset:</strong> This is a smaller subset (usually 10–15%) used iteratively during the training process. After every epoch (one full pass through the training data), the model tests itself on the validation set to see how well it is learning.</li>
-                            <li><strong>Test dataset:</strong> This is the strictly held-out "gold standard" set (usually 10–15%). The model never interacts with this data during the training or tuning phases. This provides an unbiased, final evaluation of how the model will perform on brand-new, out-of-sample survey footage.</li>
-                           </ol>                              
+                        <li><strong>Filename Matching:</strong> A labeled image and its text file use the same base name (e.g., <code>cam1_frame001.jpg</code> and <code>cam1_frame001.txt</code>). Follow your tool's convention for reviewed images with no targets; an unreviewed image is not automatically a negative.</li>
+                        <li><strong>The Folder Split:</strong> For this Ultralytics detection example, images and labels mirror the same filenames under separate <code>images/</code> and <code>labels/</code> folders. The dataset folder can be in a local project workspace or an approved mounted location; <code>reef.yaml</code> points to it.</li>
                     </ul>
+                    <figure class="infographic">
+                        <figcaption>Three splits, three different jobs</figcaption>
+                        <div class="info-split-bar" role="img" aria-label="Illustrative split: 70 percent training, 15 percent validation, and 15 percent test. Other proportions may be appropriate."><span></span><span></span><span></span></div>
+                        <ol class="info-flow">
+                            <li><span class="info-badge blue" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span><strong>Train</strong><small>Model learns from these images; typically the largest share, around 70–80%.</small></li>
+                            <li><span class="info-badge" aria-hidden="true"><i class="fa-solid fa-sliders"></i></span><strong>Validate</strong><small>Check and tune after training epochs, often around 10–15%.</small></li>
+                            <li><span class="info-badge amber" aria-hidden="true"><i class="fa-solid fa-lock"></i></span><strong>Test</strong><small>Hold out for final evaluation—not choosing models, epochs, or thresholds.</small></li>
+                        </ol>
+                        <p class="info-note">Percentages are examples, not rules. Keep related frames together by deployment, site, or time where practical; adjacent frames in different splits can leak information.</p>
+                    </figure>
+
+                    <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">A concrete YOLO dataset example</h4>
+                    <p class="mb-2 text-sm">The following is a small example layout on the machine where training runs. Every label file is plain text. For detection, one line is <code>class_id x_center y_center width height</code>; the four box values are normalized from 0 to 1 relative to image width and height. For example, <code>0 0.50 0.50 0.20 0.10</code> means class 0 and a box centered halfway across and halfway down the image. Confirm class numbering and export format with the annotation tool.</p>
+                    <pre class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4">reef-dataset/
+├── images/
+│   ├── train/frame_001.jpg
+│   ├── val/frame_120.jpg
+│   └── test/frame_240.jpg
+└── labels/
+    ├── train/frame_001.txt  # e.g. 0 0.50 0.50 0.20 0.10
+    ├── val/frame_120.txt
+    └── test/frame_240.txt</pre>
+                    <p class="mb-2 text-sm">Each image's label has the same base filename in the matching split. An empty label file may represent a reviewed image with no target; do not silently omit a label because the image was not reviewed.</p>
+                    <p class="mb-2 text-sm">A dataset config named <code>reef.yaml</code> can point to these relative paths and define the class names:</p>
+                    <pre class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4">path: ./reef-dataset
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: rockfish
+  1: other_fish</pre>
+                    <p class="mb-4 text-sm">Save this YAML with the training project (or in the approved configuration location), and keep a copy/version in the dataset release record. The split paths are relative to the dataset root; how the root itself is resolved depends on the tool and environment. Confirm the resolved paths with the actual training tool before running. The <code>images/</code> and <code>labels/</code> folders belong to that dataset root—not automatically at the top of a cloud bucket.</p>
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">2. Architecture Comparisons</h4>
-                    <p class="mb-2 text-sm">Choosing the right model depends on your compute constraints and how messy your background data is. Use this chart to determine the best fit for your survey:</p>
+                    <p class="mb-2 text-sm">Choosing the right model depends on the task, data, compute, deployment needs, and governance. This chart is an orientation aid, not a recommendation; model capabilities change by release. Check the current model documentation, license, supported export format, and your pipeline's compatibility before selecting one.</p>
                     
                     <div class="overflow-x-auto mb-6 mt-4">
                         <table class="w-full text-sm text-left text-slate-300 border border-slate-700 rounded-lg overflow-hidden shadow-lg">
@@ -423,6 +629,10 @@ my-project-bucket/
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">3. Inference Speed & Hyperparameters</h4>
                     <p class="mb-4 text-sm"><strong>Baseline Practice:</strong> Always train a "Small" or "Nano" model first to test feasibility before burning compute on Large versions. When running inference, control your dials: the <code>conf</code> (Confidence) threshold determines how sure the model must be to output a box, and <code>iou</code> (Intersection over Union) filters out redundant overlapping boxes.</p>
+                    <p class="mb-4 text-sm">A typical Ultralytics training command is <code>yolo train data=reef.yaml model=yolo11n.pt epochs=50 imgsz=640</code>. Training may download weights and use billable compute. This is a syntax example only: do not run it on NOAA data or cloud resources until you have the approved environment, dataset path, budget, and project instructions.</p>
+                    <p class="mb-4 text-sm"><strong>Where do the starting weights come from?</strong> A <code>.pt</code> checkpoint may be an approved project release or a pretrained checkpoint supplied by a model provider. Ask your model owner for the exact approved location, version, license, and usage restrictions; some training tools automatically download a named checkpoint if it is not already present. A newly trained <code>best.pt</code> is an output from that run, not the same thing as its starting weights.</p>
+                    <p class="mb-4 text-sm">Ultralytics commonly creates a local run folder such as <code>runs/detect/train/</code> (later runs may be <code>train2/</code>, etc.). Files can include <code>weights/best.pt</code> (best validation checkpoint), <code>weights/last.pt</code> (last epoch), plots, and metrics. The run folder is not automatically a cloud bucket or a Git repository; copy approved release artifacts to the documented location. Use the actual path printed by your run.</p>
+                    <p class="mb-4 text-sm">An overfitting warning sign is training performance continuing to improve while validation performance stalls or worsens. Compare curves and inspect errors, but also check whether the split represents new sites/deployments. Use validation data for iteration; keep the test set untouched until the final evaluation.</p>
 
                     <h4 class="text-xl font-bold text-white mt-8 mb-2">Common Language & Glossary</h4>
                     <div class="bg-slate-900 p-4 rounded-lg border border-slate-700">
@@ -432,37 +642,102 @@ my-project-bucket/
                             <dt class="glossary-dt">RF-DETR</dt>
                             <dd class="glossary-dd">RF-DETR (Detection Transformer) uses "attention mechanisms" instead, excelling in highly variable benthic habitats without needing Non-Maximum Suppression (NMS) to filter boxes.</dd>
                             <dt class="glossary-dt">Zero-Shot Models</dt>
-                            <dd class="glossary-dd">Massive foundational models trained on the internet. You can ask them to segment a "whale" without explicit training. Great for rapidly generating pseudo-labels.</dd>
+                            <dd class="glossary-dd">A model used on a task or class without task-specific training examples. Some vision models accept text prompts, but capabilities, domains, and licenses vary; treat generated labels as unverified until reviewed.</dd>
+                            <dt class="glossary-dt">NMS</dt>
+                            <dd class="glossary-dd">Non-Maximum Suppression: a post-processing method that removes overlapping candidate detections according to confidence and overlap settings.</dd>
+                            <dt class="glossary-dt">IoU</dt>
+                            <dd class="glossary-dd">Intersection over Union: the overlap between a predicted region and a reference region, often used to assess boxes or filter overlapping predictions.</dd>
                             <dt class="glossary-dt">Epoch</dt>
                             <dd class="glossary-dd">The length of time required for the algorithm to perform one complete pass over the entire training dataset.</dd>
+                            <dt class="glossary-dt">Out-of-sample</dt>
+                            <dd class="glossary-dd">Data withheld from fitting and tuning, used to assess behavior on data not used to make model decisions. A new site or deployment can be a stronger test than randomly held-out neighboring video frames.</dd>
+                            <dt class="glossary-dt">OBB</dt>
+                            <dd class="glossary-dd">Oriented bounding box: a rotated rectangle around an object. Use it when orientation matters and the chosen training tool supports it.</dd>
+                            <dt class="glossary-dt">Pose</dt>
+                            <dd class="glossary-dd">A set of labeled keypoints describing an object's position or articulated shape, rather than a single rectangle.</dd>
+                            <dt class="glossary-dt">Overfitting</dt>
+                            <dd class="glossary-dd">When a model learns details of its training examples but performs worse on new data. Compare training and validation behavior and inspect errors; do not use the test set repeatedly to tune it.</dd>
+                            <dt class="glossary-dt">Checkpoint (.pt)</dt>
+                            <dd class="glossary-dd">A binary file containing learned model parameters and possibly training state. It is not a plain-text file; obtain it from an approved model source or a training run.</dd>
                             <dt class="glossary-dt">Ensembling</dt>
                             <dd class="glossary-dd">Combining the predictions of multiple different models to balance out False Positives and False Negatives.</dd>
                         </dl>
                     </div>
                 `,
-                exercisePrompt: "<p><strong>Scenario:</strong> You need to construct a specific training command. Your PI requested YOLOv11 Nano (<code>yolo11n.pt</code>) mapped at a 640x640 resolution for exactly 50 epochs using the <code>reef.yaml</code> dataset configuration.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li>Build and execute the training command: <code>yolo train data=reef.yaml model=yolo11n.pt epochs=50 imgsz=640</code></li><li>After training, test for overfitting using your newly generated weights on the strict test split: <code>yolo val model=runs/detect/train/weights/best.pt data=reef.yaml split=test</code></li></ol>",
+                exercisePrompt: "<p><strong>Scenario:</strong> Before any model training, inspect the dataset config and verify that the expected files and directories exist. This browser exercise is simulated and does not download weights or start training.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li>Read the dataset configuration: <code>cat reef.yaml</code></li><li>Inspect a few files in the dataset tree: <code>find reef-dataset -maxdepth 3 -type f | head -10</code></li><li>After a separately approved run, inspect its outputs: <code>find runs/detect/train -maxdepth 3 -type f | head -10</code></li></ol><p class='mt-2 text-slate-400'>Example outputs include a YAML config, image/label paths, and (after training) weights and metrics. If you truly run training, use the actual run directory printed by the tool.</p>",
                 terminalType: "bash",
-                expectedCommands: [/^yolo\s+train\s+data=['"]?reef\.yaml['"]?\s+model=['"]?yolo11n\.pt['"]?\s+epochs=50\s+imgsz=640$/, /^yolo\s+val\s+model=['"]?runs\/detect\/train\/weights\/best\.pt['"]?\s+data=['"]?reef\.yaml['"]?\s+split=['"]?test['"]?$/],
-                successMsg: "Training complete! Validating against 'best.pt' on the strict 'test' split ensures you capture the exact epoch where your model peaked.",
-                hint: "1. yolo train data=reef.yaml model=yolo11n.pt epochs=50 imgsz=640 | 2. yolo val model=runs/detect/train/weights/best.pt data=reef.yaml split=test"
+                expectedCommands: [/^cat\s+reef\.yaml$/, /^find\s+reef-dataset\s+-maxdepth\s+3\s+-type\s+f\s+\|\s+head\s+-10$/, /^find\s+runs\/detect\/train\s+-maxdepth\s+3\s+-type\s+f\s+\|\s+head\s+-10$/],
+                successMsg: "You checked the data config and learned where training outputs are written. No model or cloud job was started.",
+                commandOutputs: ["path: ./reef-dataset\\ntrain: images/train\\nval: images/val\\ntest: images/test\\n\\nnames:\\n  0: rockfish\\n  1: other_fish", "reef-dataset/images/train/frame_001.jpg\\nreef-dataset/images/val/frame_120.jpg\\nreef-dataset/images/test/frame_240.jpg\\nreef-dataset/labels/train/frame_001.txt", "runs/detect/train/args.yaml\\nruns/detect/train/results.csv\\nruns/detect/train/weights/best.pt\\nruns/detect/train/weights/last.pt"],
+                hint: "1. cat reef.yaml | 2. find reef-dataset -maxdepth 3 -type f | head -10 | 3. find runs/detect/train -maxdepth 3 -type f | head -10"
             },
             {
                 id: 'model-gov',
                 title: "Module 5: Model Governance & Reproducibility",
                 icon: "fa-solid fa-scale-balanced",
-                description: "Prepare AI pipelines to pass stock assessment peer review using Git and Model Cards.",
+                description: "Document model data, weights, evaluation, limitations, and releases.",
                 learnContent: `
                     <h3 class="text-2xl font-bold text-white mb-4 border-b border-slate-700 pb-2">Lecture 5: Science Requires Reproducibility</h3>
-                    <p class="mb-4">If an AI model's output is going to be used in a federal stock assessment, it must pass rigorous peer review. "We ran a model" is not sufficient. We must establish governance over how models are tracked, named, and validated.</p>
+                    <p class="mb-4">A model is a scientific artifact, not just a weights file. To understand, review, or reproduce its results, record what it is for, which data and code produced it, how it was evaluated, who owns it, and where the approved artifact lives. Follow the project and NOAA review requirements for any management use.</p>
+                    <figure class="infographic">
+                        <figcaption>Example: trace a trained model back to its inputs</figcaption>
+                        <ol class="diagram-stack">
+                            <li>
+                                <div class="diagram-box">
+                                    <strong>1. Record what went into the training run</strong>
+                                    <div class="diagram-parts">
+                                        <div class="diagram-part"><strong>Dataset and labels</strong><small>Example: <code>survey-v1</code>, including the train/validation split.</small></div>
+                                        <div class="diagram-part"><strong>Code and settings</strong><small>Example: a Git revision and <code>training.yaml</code>.</small></div>
+                                    </div>
+                                </div>
+                                <div class="diagram-link"><span class="arrow" aria-hidden="true">↓</span>These inputs are used in a training run</div>
+                            </li>
+                            <li>
+                                <div class="diagram-box result">
+                                    <strong>2. Training produces a checkpoint</strong>
+                                    <small>For example, an Ultralytics run may write <code>runs/detect/train/weights/best.pt</code> on the machine that ran training. This file contains learned model weights.</small>
+                                </div>
+                                <div class="diagram-link"><span class="arrow" aria-hidden="true">↓</span>After review, document and publish according to project policy</div>
+                            </li>
+                            <li>
+                                <div class="diagram-box record">
+                                    <strong>3. Connect the approved artifact to its history</strong>
+                                    <div class="diagram-parts">
+                                        <div class="diagram-part"><strong>Approved artifact location</strong><small>The released weights are stored at the team's approved location; record the exact URI, version, and checksum.</small></div>
+                                        <div class="diagram-part"><strong>Model card / release record</strong><small>Links the weights to the data version, code, settings, evaluation, limitations, and owner.</small></div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ol>
+                        <p class="info-note">These paths and names are examples. Training does not automatically publish a release or create a model card. The files may live in different approved systems; a checksum checks file integrity, not model quality.</p>
+                    </figure>
                     
                     <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">1. Version Control (Git & Git LFS)</h4>
-                    <p class="mb-4 text-sm">Never use filenames like <code>model_final_v2_real.pt</code>. We use <strong>Git</strong> to track changes to preprocessing code and model hyperparameter configurations. Because model weight files (<code>.pt</code>) are too large for standard Git, always ensure <strong>Git LFS (Large File Storage)</strong> is enabled on your repository to track these heavy binary files properly without bloating your commit history.</p>
+                    <p class="mb-4 text-sm"><strong>Git</strong> records changes to code and small text files such as configs and model cards. Use clear release identifiers instead of names like <code>model_final_v2_real.pt</code>. Model weights can be large binary files: store them in the project-approved object store or artifact repository, or use Git LFS only when the repository owner and policy support it. Do not assume every Git repository is configured for LFS, and do not commit NOAA data, credentials, or large weights to an ordinary Git repository.</p>
+                    <p class="mb-4 text-sm">Git commands operate on the repository containing your terminal's current directory, not automatically on a repository open on a different computer. In a real workstation terminal, use <code>pwd</code> and <code>git status</code> to check where you are and which changes Git sees; if it says you are not in a repository, navigate to your approved project checkout before proceeding. The simulated exercise does not inspect any real repository.</p>
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">2. Model Families vs. Model Weights</h4>
-                    <p class="mb-4 text-sm">A "Model Family" (e.g., YOLOv8, ResNet50) is the underlying mathematical architecture. The "Model Weights" are the specific numerical parameters learned after training that architecture on <em>your</em> specific dataset (e.g., NMFS rockfish survey). Standardize how you store these weights immediately next to their metadata.</p>
+                    <p class="mb-4 text-sm">A model family (for example, a YOLO architecture) describes the design. A checkpoint such as <code>best.pt</code> stores learned parameters from one particular training run. Keep the checkpoint in an approved artifact location and record its exact URI, release/version, and checksum in the accompanying model card or release record. The metadata can be beside the artifact logically without being committed into the same Git repository.</p>
 
-                    <h4 class="text-lg font-semibold text-teal-300 mb-2">3. Model Cards (metadata.md)</h4>
-                    <p class="mb-4 text-sm">Every trained model must have a Model Card (usually a <code>metadata.md</code> file). This document outlines the model's intended use, the exact data it was trained on, known biases (e.g., "performs poorly in turbid water"), and the evaluation metrics. Hugging Face pioneered this standard; click here to access the <a href="https://huggingface.co/docs/hub/en/model-cards" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener"> hugging face model card template</a>.</p>
+                    <h4 class="text-lg font-semibold text-teal-300 mb-2">3. Model cards: a README for the model</h4>
+                    <p class="mb-4 text-sm">A model card is a human-readable document, often <code>README.md</code> or <code>model-card.md</code>, that explains intended use, training data, evaluation, limitations, and ownership. It is not the weights file. The <a href="https://huggingface.co/docs/hub/en/model-cards" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Hugging Face model card guide</a> is a useful general template; adapt it to NOAA/project requirements and do not publish sensitive details.</p>
+                    <pre class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4">models/rockfish/0.1.0/
+├── model-card.md       # purpose, data, evaluation, limits, owner
+├── training.yaml       # settings used for this run
+├── evaluation.csv      # reviewed summary metrics
+└── artifact-uri.txt    # approved URI + checksum for best.pt</pre>
+                    <pre class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4"># Model card: [model name and version]
+## Intended use
+[Question/task this model supports; what it must not be used for]
+## Data and labels
+[Dataset/manifest version, sites or deployments, label schema, split method]
+## Training
+[Code/config version, base checkpoint, key settings, run date]
+## Evaluation
+[Held-out dataset, per-class precision/recall/mAP, thresholds, sample counts]
+## Limitations and review
+[Known failure cases, bias checks, human review steps, owner/contact]</pre>
+                    <p class="mb-4 text-sm">This is a logical package layout; your team may store the files in separate systems. Keep source code/config in a version-controlled repo and publish model binaries to the team's approved artifact location. A SHA-256 checksum can help verify that the downloaded file is the same artifact that was released.</p>
 
                     <h4 class="text-xl font-bold text-white mt-8 mb-2">Common Language & Glossary</h4>
                     <div class="bg-slate-900 p-4 rounded-lg border border-slate-700">
@@ -470,33 +745,84 @@ my-project-bucket/
                             <dt class="glossary-dt">Provenance</dt>
                             <dd class="glossary-dd">The documented history of the data—where it originated, how it was pre-processed (color correction), and which algorithm seed was used.</dd>
                             <dt class="glossary-dt">ISO 8601</dt>
-                            <dd class="glossary-dd">The recommended naming convention for timestamps in model files (e.g., <code>YYYY-MM-DD</code>) to ensure standardized sorting across OS platforms.</dd>
+                            <dd class="glossary-dd">An international date/time representation (for example, <code>2026-06-15T13:40:00Z</code>) that avoids ambiguity when recording data or model-release times. State the timezone, usually UTC.</dd>
+                            <dt class="glossary-dt">Model card</dt>
+                            <dd class="glossary-dd">A document describing the model's purpose, data, evaluation, appropriate use, limitations, and provenance.</dd>
+                            <dt class="glossary-dt">Checksum</dt>
+                            <dd class="glossary-dd">A digest such as SHA-256 that can be compared after transfer to detect file changes. It does not prove that the model is scientifically valid.</dd>
+                            <dt class="glossary-dt">Artifact registry</dt>
+                            <dd class="glossary-dd">An approved service or storage location for versioned build or model artifacts; confirm which service the project uses.</dd>
                         </dl>
                     </div>
                 `,
-                exercisePrompt: "<p><strong>Scenario:</strong> You've trained a model, but <code>.pt</code> weights files are massive binary blobs. Standard git will crash or bloat the repository if you commit them directly. You must use Git Large File Storage (LFS).</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li>Tell Git LFS to track all PyTorch weight files: <code>git lfs track \"*.pt\"</code></li><li>Stage the newly generated LFS configuration and your model weights: <code>git add .gitattributes best.pt</code></li><li>Commit the files securely to the repository: <code>git commit -m \"Add LFS tracked model weights\"</code></li></ol>",
+                exercisePrompt: "<p><strong>Scenario:</strong> A teammate asks whether a trained model is ready to share. Practice checking repository changes and verifying an artifact's checksum; these commands are simulated here and never read your files.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li>Review changed text/code files: <code>git status --short</code></li><li>Calculate a checksum for a local checkpoint: <code>sha256sum best.pt</code></li><li>Check whether a repository has LFS-managed files: <code>git lfs ls-files</code></li></ol><p class='mt-2 text-slate-400'>A real release also needs an approved artifact location, model card, evaluation report, provenance, and owner/reviewer sign-off. Do not commit weights until the repo owner confirms the storage policy.</p>",
                 terminalType: "bash",
-                expectedCommands: [/^git\s+lfs\s+track\s+['"]\*\.pt['"]$/, /^git\s+add\s+\.gitattributes\s+best\.pt$/, /^git\s+commit\s+-m\s+['"][^'"]+['"]$/],
-                successMsg: "Commit successful. Your model's massive weight file is now cryptographically tracked without crashing the repository.",
-                hint: "1. git lfs track \"*.pt\" | 2. git add .gitattributes best.pt | 3. git commit -m \"Add LFS tracked model weights\""
+                expectedCommands: [/^git\s+status\s+--short$/, /^sha256sum\s+best\.pt$/, /^git\s+lfs\s+ls-files$/],
+                successMsg: "Readiness check complete. A checksum supports file-integrity checks; it does not replace provenance, peer review, or approved storage.",
+                commandOutputs: [" M training.yaml\\n?? model-card.md", "[64-character SHA-256 digest]  best.pt", "models/rockfish/0.1.0/weights/best.pt"],
+                hint: "1. git status --short | 2. sha256sum best.pt | 3. git lfs ls-files"
             },            
             {
                 id: 'docker-iam',
                 title: "Module 6: Docker & IAM Permissions",
                 icon: "fa-brands fa-docker",
-                description: "Solve dependency hell. Understand containerization and navigate GCP permission walls.",
+                description: "Learn what a Dockerfile builds and how cloud permissions control access.",
                 learnContent: `
                     <h3 class="text-2xl font-bold text-white mb-4 border-b border-slate-700 pb-2">Lecture 6: Containers and Security Walls</h3>
-                    <p class="mb-4">A common nightmare: A model works perfectly on a developer's laptop, but crashes when deployed to the cloud because a specific Python library is missing. We solve this with Docker.</p>
+                    <p class="mb-4">A program can work on one computer and fail on another because operating-system libraries, Python packages, or versions differ. A container image packages an application with a defined runtime environment so it can be run more consistently. Containers still depend on the host's operating system, CPU/GPU drivers, permissions, network, and configuration.</p>
                     
                     <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">1. What even is Docker?</h4>
-                    <p class="mb-4 text-sm">Docker is a tool that packages an application and all its dependencies (Python version, system libraries like CUDA, exact pip packages) into an immutable <strong>Image</strong>. When run, it becomes a <strong>Container</strong>. <strong>Best Practice:</strong> Always order your <code>Dockerfile</code> lines strategically so that heavy dependencies install *before* your code copies over, utilizing Docker's <em>layer caching</em> to drastically speed up build times.</p>
+                    <div class="mb-4 rounded-lg border border-amber-600 bg-slate-900 p-4 text-sm">
+                        <strong class="text-amber-300">Read the diagram as an example—not an instruction to run Docker.</strong>
+                        The project files below are illustrative and are not supplied as a runnable Docker project in this course. The Practice tab is a simulator: typing there checks your answer but does not build or run anything.
+                        For a real build later, use a terminal on an approved NOAA development workstation with Docker and the complete project files, after your project owner confirms the environment and instructions. Do not run these example commands in Cloud Shell, the browser simulator, or against NOAA data simply to complete this module.
+                    </div>
+                    <figure class="infographic">
+                        <figcaption>Example: package an application, then run it</figcaption>
+                        <ol class="diagram-stack">
+                            <li>
+                                <div class="diagram-box">
+                                    <strong>1. Start with an application project folder</strong>
+                                    <div class="diagram-parts">
+                                        <div class="diagram-part"><strong><code>Dockerfile</code></strong><small>A recipe specifying the base environment, files, dependencies, and startup command.</small></div>
+                                        <div class="diagram-part"><strong>Application files</strong><small>For the example below: <code>requirements.txt</code> and <code>src/infer.py</code>.</small></div>
+                                    </div>
+                                    <small>The folder is the build context: files available to the build. <code>.dockerignore</code> excludes files from that context; only files selected by the recipe are copied into the image.</small>
+                                </div>
+                                <div class="diagram-link"><span class="arrow" aria-hidden="true">↓</span>Example build command, in the project folder: <code>docker build -t optics-demo:dev .</code></div>
+                            </li>
+                            <li>
+                                <div class="diagram-box result">
+                                    <strong>2. Image: a saved package, not a running program</strong>
+                                    <small>A successful build creates a local image named <code>optics-demo:dev</code> with the application and its runtime environment. The final dot in the command selects the current folder as the build context.</small>
+                                </div>
+                                <div class="diagram-link"><span class="arrow" aria-hidden="true">↓</span>Example run command, on that same machine: <code>docker run --rm optics-demo:dev</code></div>
+                            </li>
+                            <li>
+                                <div class="diagram-box record">
+                                    <strong>3. Container: a running instance of that image</strong>
+                                    <small>Docker starts the application's configured command. It may finish or fail; <code>--rm</code> removes the container after it exits, not the image.</small>
+                                </div>
+                            </li>
+                        </ol>
+                        <p class="info-note">This is an illustrative local build, not the OSI deployment procedure. It requires the complete sample application and an approved Docker environment. Do not include credentials or datasets in the build context; a container does not automatically have your files, GPU, or cloud permissions.</p>
+                    </figure>
+                    <p class="mb-4 text-sm">The command <code>docker build -t optics-demo:dev .</code> uses the current folder as its build context. Copy dependency lists before frequently changed source files when useful for build caching.</p>
+                    <pre class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4"># Illustrative only: match Python, CUDA, and packages to the approved runtime.
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY src/ ./src/
+CMD ["python", "-m", "src.infer"]</pre>
+                    <p class="mb-4 text-sm">Build and test only in an approved development environment with non-sensitive sample data. The example needs a matching <code>requirements.txt</code> and <code>src/infer.py</code>; a Dockerfile is not a magic command list that works unchanged for every project. GPU containers also need compatible drivers/runtime and a GPU-enabled host. For the OSI model-container workflow, start from the <a href="https://source.cloud.google.com/ggn-nmfs-osi-dev-1/optics-inference-runner" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">optics-inference-runner source repository</a> and follow its current project instructions; this introductory example is not a replacement for that implementation.</p>
+                    <p class="mb-4 text-sm">To create a Dockerfile for a new approved application, open the project folder in a text editor, create a plain-text file named exactly <code>Dockerfile</code> (no extension), write instructions for that application's dependencies and entry point, and save it at the location used as the build context. Review the file and <code>.dockerignore</code> with the application owner. In that folder, <code>docker build -t optics-demo:dev .</code> builds a local image; the final dot means “use this current folder as the build context.” The example above is a template, not a complete project. Existing projects may already provide their own Dockerfile.</p>
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">2. Identity and Access Management (IAM)</h4>
-                    <p class="mb-4 text-sm">On GCP, you will run into "Permission Denied" errors. This is intentional security. GCP uses IAM Roles. For example, to view the deep python stack traces when a model crashes, your account must explicitly be granted <code>roles/logging.viewer</code>. To push a Docker image to the registry, you need <code>roles/artifactregistry.writer</code>.</p>
+                    <p class="mb-4 text-sm">Google Cloud Identity and Access Management (IAM) controls which identity can perform which action on which resource. A permission error is a signal to check the active account, project, resource, and approved access request—not to broaden permissions or use someone else's credentials. Ask the resource owner for the least-privilege role required by the approved workflow; exact roles vary by project.</p>
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">3. The Orchestration Layer</h4>
-                    <p class="mb-4 text-sm">In our DAG pipelines, the Docker container handles the orchestration (<code>app.py</code>), pulling data from buckets, running the heavy inference (<code>model.py</code>), and pushing the formatted outputs back to the cloud. You only need to swap out the <code>model.py</code> script to bring your own custom VIAME or YOLO models into the pipeline.</p>
+                    <p class="mb-4 text-sm"><strong>DAG</strong> means Directed Acyclic Graph: a workflow whose tasks have dependencies and do not loop back on themselves. An orchestrator such as Airflow schedules those tasks; a container is one possible way to package a task's software. A project may require more than swapping a model script—input/output contracts, labels, dependencies, security review, tests, and deployment configuration must also match.</p>
             
                     <h4 class="text-xl font-bold text-white mt-8 mb-2">Common Language & Glossary</h4>
                     <div class="bg-slate-900 p-4 rounded-lg border border-slate-700">
@@ -505,32 +831,55 @@ my-project-bucket/
                             <dd class="glossary-dd">A text document containing all the commands a user could call on the command line to assemble an image (e.g., <code>FROM ubuntu:20.04</code>, <code>RUN pip install ultralytics</code>).</dd>
                             <dt class="glossary-dt">Artifact Registry</dt>
                             <dd class="glossary-dd">The GCP service where we upload and store our compiled Docker images so that Airflow/Cloud Run can pull and execute them.</dd>
+                            <dt class="glossary-dt">Build context</dt>
+                            <dd class="glossary-dd">The files made available to Docker while building an image. Use <code>.dockerignore</code> to exclude datasets, credentials, and irrelevant files.</dd>
+                            <dt class="glossary-dt">Container</dt>
+                            <dd class="glossary-dd">A running instance of an image, with its own process environment. It does not automatically include your workstation files or cloud access.</dd>
                         </dl>
                     </div>
                 `,
-                exercisePrompt: "<p><strong>Scenario:</strong> You successfully built a Docker image (<code>docker build -t rockfish-model .</code>), but you need to test it <em>interactively</em> locally to ensure paths are correct before pushing it to GCP.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li>Run the container interactively, mounting your local <code>$(pwd)/data</code> directory to <code>/app/data</code> inside the container: <code>docker run -it -v $(pwd)/data:/app/data rockfish-model bash</code></li><li>Verify the volume mount worked by listing the contents of the container's data directory: <code>ls -la /app/data</code></li></ol>",
+                exercisePrompt: "<p><strong>Simulator only:</strong> Type the following examples into the practice box below, not into a workstation terminal. They show how to read a Dockerfile, build an image, and list it; this page does not execute Docker. The example application files are not included in this course.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li>Read the Dockerfile: <code>cat Dockerfile</code></li><li>Build an example image: <code>docker build -t optics-demo:dev .</code></li><li>List the example image: <code>docker image ls optics-demo:dev</code></li></ol><p class='mt-2 text-slate-400'>For real work later, use a terminal on an approved NOAA development workstation, in the complete project folder, and follow the project owner's Docker instructions. Review the Dockerfile and .dockerignore, keep secrets and datasets out of the build context, and do not publish an image without approval.</p>",
                 terminalType: "bash",
-                expectedCommands: [/^docker\s+run\s+-it\s+-v\s+\$\(pwd\)\/data:\/app\/data\s+rockfish-model\s+bash$/, /^ls\s+-la\s+\/app\/data\/?$/],
-                successMsg: "Container launched and volumes verified! Mounting volumes ensures your dockerized model can actually 'see' your local survey data.",
-                hint: "1. docker run -it -v $(pwd)/data:/app/data rockfish-model bash | 2. ls -la /app/data"
+                expectedCommands: [/^cat\s+Dockerfile$/, /^docker\s+build\s+-t\s+optics-demo:dev\s+\.$/, /^docker\s+image\s+ls\s+optics-demo:dev$/],
+                successMsg: "Build workflow reviewed. A real build occurs only on a machine with Docker and the required approved files; this page did not build an image.",
+                commandOutputs: ["FROM python:3.11-slim\\nWORKDIR /app\\nCOPY requirements.txt .\\nRUN pip install --no-cache-dir -r requirements.txt\\nCOPY src/ ./src/\\nCMD [\"python\", \"-m\", \"src.infer\"]", "Sending build context to Docker daemon\\nSuccessfully tagged optics-demo:dev (illustrative output)", "REPOSITORY     TAG   IMAGE ID         CREATED          SIZE\\noptics-demo    dev   [local image ID]  [time ago]       [size]"],
+                hint: "1. cat Dockerfile | 2. docker build -t optics-demo:dev . | 3. docker image ls optics-demo:dev"
             },
             {
                 id: 'airflow-dags',
                 title: "Module 7: Airflow DAGs & Pipelines",
                 icon: "fa-solid fa-network-wired",
-                description: "Orchestrate long-running inference jobs. Trigger Cloud Composer pipelines using JSON payloads.",
+                description: "Understand how Airflow coordinates reviewed processing steps and configuration.",
                 learnContent: `
                     <h3 class="text-2xl font-bold text-white mb-4 border-b border-slate-700 pb-2">Lecture 7: Heavyweight Orchestration</h3>
-                    <p class="mb-4">Running a model on a 5-minute video is easy. Running a model on 6 months of continuous acoustic data requires robust pipeline orchestration. We use Apache Airflow (hosted via GCP Cloud Composer) to manage these jobs.</p>
+                    <p class="mb-4">Running the same reviewed process across many files is error-prone by hand. A workflow orchestrator such as Apache Airflow can coordinate tasks, record their status, and make dependencies visible. The OSI documentation describes Airflow/Cloud Composer and long-running batch workflows; use the current project SOP to identify which environment applies to your work.</p>
                     
                     <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">1. What is a DAG?</h4>
-                    <p class="mb-4 text-sm">A DAG (Directed Acyclic Graph) is a collection of all the tasks you want to run, organized to reflect their relationships and dependencies. E.g., Task A (Fetch Data) -> Task B (Run VIAME Model) -> Task C (Format Output). "Directed" means there is a strict order. "Acyclic" means it cannot loop infinitely.</p>
+                    <p class="mb-4 text-sm">A DAG (Directed Acyclic Graph) organizes tasks and their dependencies. “Directed” means dependencies have a direction; “acyclic” means they cannot form a loop. Some independent tasks can run in parallel.</p>
+                    <figure class="infographic">
+                        <figcaption>Example pipeline: each step depends on the one before it</figcaption>
+                        <ol class="info-flow">
+                            <li><span class="info-badge blue" aria-hidden="true">1</span><strong>Check inputs</strong><small>Verify the approved files and configuration.</small></li>
+                            <li><span class="info-badge violet" aria-hidden="true">2</span><strong>Run inference</strong><small>Apply the selected model to the input.</small></li>
+                            <li><span class="info-badge" aria-hidden="true">3</span><strong>Validate output</strong><small>Check that expected results were produced.</small></li>
+                            <li><span class="info-badge amber" aria-hidden="true">4</span><strong>Publish report</strong><small>Send reviewed results to the approved destination.</small></li>
+                        </ol>
+                        <p class="info-note">Illustrative sequence only: Airflow coordinates tasks and records status; it does not establish scientific validity or grant permissions.</p>
+                    </figure>
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">2. Long-Running vs. Cloud Run</h4>
-                    <p class="mb-4 text-sm">Standard GCP "Cloud Run" jobs have strict time limits (usually 1 hour). If your inference takes longer, the job is killed, and you lose your data. For heavy ecological analyses, we route jobs to <strong>Batch/Long-Running pipelines</strong> (which can run for up to 7 days). It is up to the user to chunk their data into manageable JSON inputs. You can monitor the health of these jobs using Airflow's built in logging UI or via the CLI.</p>
+                    <p class="mb-4 text-sm">Different compute services and OSI workflows have different timeouts, quotas, retry behavior, and cost. Do not rely on a generic duration such as "one hour" or "seven days"; check the current service configuration and project guide. Large jobs usually need planned inputs, bounded chunks, output locations, monitoring, and a recovery plan. The Airflow UI/logs can show task status and errors if you have access.</p>
 
-                    <h4 class="text-lg font-semibold text-teal-300 mb-2">3. Triggering Headless Pipelines</h4>
-                    <p class="mb-4 text-sm">You do not need to click through the Airflow GUI. You can trigger a DAG directly from your workstation CLI. You define your input bucket, output bucket, and model type in a <code>config.json</code> file, and pass it to the <code>gcloud composer</code> command to start the distributed computation.</p>
+                    <h4 class="text-lg font-semibold text-teal-300 mb-2">3. Preparing a pipeline run</h4>
+                    <p class="mb-4 text-sm">DAG names, configuration fields, access and launch commands are specific to each deployment. Do not trigger a production or long-running DAG until its owner has approved the inputs, output prefix, model, cost, and run plan.</p>
+                    <p class="mb-2 text-sm">A JSON config is structured text. This illustrative example is not an OSI pipeline contract—use the exact keys documented by your pipeline owner:</p>
+                    <pre class="bg-slate-900 p-3 rounded text-sm text-slate-300 font-mono border border-slate-700 mb-4">{
+  "input_uri": "gs://YOUR_APPROVED_BUCKET/staged/release_01/",
+  "output_uri": "gs://YOUR_APPROVED_BUCKET/evaluation/run_01/",
+  "model_uri": "gs://YOUR_APPROVED_BUCKET/releases/model_01/best.pt",
+  "dataset_version": "release_01"
+}</pre>
+                    <p class="mb-4 text-sm">First validate the JSON syntax locally with <code>python -m json.tool pipeline-config.json</code>. This catches missing commas and unquoted strings; it does not validate permissions, bucket contents, model compatibility, or whether the keys match a DAG. The <a href="https://docs.google.com/document/d/1f9GYO564yCH4Z6yofDLJ6ti4yBlv-KtBCfPvIAzBunc/edit?tab=t.0#heading=h.9nfu7k9muaju" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Airflow &amp; Cloud Batch Optics Pipeline user guide</a> is linked here so you can find access and run instructions before reaching the resources module.</p>
 
                     <h4 class="text-xl font-bold text-white mt-8 mb-2">Common Language & Glossary</h4>
                     <div class="bg-slate-900 p-4 rounded-lg border border-slate-700">
@@ -539,23 +888,48 @@ my-project-bucket/
                             <dd class="glossary-dd">The configuration data sent to the pipeline to tell it what to do. Example: <code>{"input_file": "gs://bucket/data", "model": "andy-6d"}</code>.</dd>
                             <dt class="glossary-dt">Headless</dt>
                             <dd class="glossary-dd">Executing a process via code/CLI without interacting with a Graphical User Interface.</dd>
+                            <dt class="glossary-dt">Task dependency</dt>
+                            <dd class="glossary-dd">A relationship that says one workflow task must finish or meet a condition before another task may start.</dd>
+                            <dt class="glossary-dt">DAG run</dt>
+                            <dd class="glossary-dd">One execution of a workflow definition with a particular run configuration and input data.</dd>
                         </dl>
                     </div>
                 `,
-                exercisePrompt: "<p><strong>Scenario:</strong> You are about to trigger a 7-day inference pipeline. If your <code>config.json</code> has a missing comma, it will fail 10 minutes in. You must validate the JSON natively in the terminal before triggering.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li>Validate the JSON file using Python's built-in bash tool: <code>python -m json.tool config.json</code></li><li>Assuming it passes, trigger the DAG headless and inject the payload: <code>gcloud composer environments run composer-env1 dags trigger -- nmfs-optics-pipeline-longrunning-dag --conf \"$(cat config.json)\"</code></li></ol>",
+                exercisePrompt: "<p><strong>Scenario:</strong> Before asking a pipeline owner to review a proposed run, verify the config is valid JSON and read the values it contains. This exercise does not submit a DAG run.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li>Check JSON syntax: <code>python -m json.tool pipeline-config.json</code></li><li>Read the config: <code>cat pipeline-config.json</code></li></ol><p class='mt-2 text-slate-400'>Valid syntax is only the first check. Confirm the schema, source data, destination, model, IAM access, cost, and run plan with the DAG owner. Never copy a launch command with guessed project or environment names.</p>",
                 terminalType: "bash",
-                expectedCommands: [/^python\s+-m\s+json\.tool\s+config\.json$/, /^gcloud\s+composer\s+environments\s+run\s+composer-env1\s+dags\s+trigger\s+--\s+nmfs-optics-pipeline-longrunning-dag\s+--conf\s+['"]?\$\(cat\s+['"]?config\.json['"]?\)\s*['"]?$/],
-                successMsg: "JSON verified and DAG triggered successfully. Pre-flight checks prevent massive cloud architecture failures.",
-                hint: "1. python -m json.tool config.json | 2. gcloud composer environments run composer-env1 dags trigger -- nmfs-optics-pipeline-longrunning-dag --conf \"$(cat config.json)\""
+                expectedCommands: [/^python\s+-m\s+json\.tool\s+pipeline-config\.json$/, /^cat\s+pipeline-config\.json$/],
+                successMsg: "Preflight syntax check complete. No pipeline was triggered; validate the configuration with its owner before any real run.",
+                commandOutputs: ["{\\n    \"input_uri\": \"gs://YOUR_APPROVED_BUCKET/staged/release_01/\",\\n    \"output_uri\": \"gs://YOUR_APPROVED_BUCKET/evaluation/run_01/\",\\n    \"model_uri\": \"gs://YOUR_APPROVED_BUCKET/releases/model_01/best.pt\",\\n    \"dataset_version\": \"release_01\"\\n}", "{\\n  \"input_uri\": \"gs://YOUR_APPROVED_BUCKET/staged/release_01/\",\\n  \"output_uri\": \"gs://YOUR_APPROVED_BUCKET/evaluation/run_01/\",\\n  \"model_uri\": \"gs://YOUR_APPROVED_BUCKET/releases/model_01/best.pt\",\\n  \"dataset_version\": \"release_01\"\\n}"],
+                hint: "1. python -m json.tool pipeline-config.json | 2. cat pipeline-config.json"
             },
             {
                 id: 'data-processing',
                 title: "Module 8: Model Data Processing",
                 icon: "fa-solid fa-code-branch",
-                description: "Access OCIO workstations. Set up RStudio, Jupyter, or Positron, and link your GitHub repositories for data analysis.",
+                description: "Set up an analysis environment and run a real synthetic-tracks lab with Python, Jupyter, or R.",
                 learnContent: `
                     <h3 class="text-2xl font-bold text-white mb-4 border-b border-slate-700 pb-2">Lecture 8: Analyzing the Outputs</h3>
                     <p class="mb-4">Once your heavy AI pipelines have run, you need a comfortable environment to analyze the tabular outputs (e.g., CSVs of fish counts or trajectory JSONs). Along with the OSI workstations (see Module 2), we can use OCIO-created workstations to host our favorite IDEs directly in the cloud, allowing us to process data without downloading gigabytes to our local machines.</p>
+
+                    <h4 class="text-lg font-semibold text-teal-300 mb-2">Hands-on lab: analyze synthetic tracks for real</h4>
+                    <p class="mb-3 text-sm">Run this lab in a terminal on a NOAA workstation, not in this page's simulator. A small, invented JSON contains frame-linked detections, boxes, categories, confidence scores, and track IDs. It does not require access to a data bucket, model run, real NOAA data, or actual image files. You will validate the file, write a track summary CSV, change a threshold, and optionally explore the data in Jupyter or R.</p>
+                    <figure class="infographic">
+                        <figcaption>One synthetic track can appear in several frames</figcaption>
+                        <div class="track-timeline" aria-hidden="true"><span class="frame">1</span><span class="line"></span><span class="frame">2</span><span class="line filtered"></span><span class="frame filtered">3</span></div>
+                        <ol class="info-flow">
+                            <li><span class="info-badge blue" aria-hidden="true"><i class="fa-solid fa-image"></i></span><strong>Frame 1</strong><small>Track 101 · score 0.92</small></li>
+                            <li><span class="info-badge blue" aria-hidden="true"><i class="fa-solid fa-image"></i></span><strong>Frame 2</strong><small>Track 101 · score 0.82</small></li>
+                            <li><span class="info-badge blue" aria-hidden="true"><i class="fa-solid fa-image"></i></span><strong>Frame 3</strong><small>Track 101 · score 0.62</small></li>
+                        </ol>
+                        <p class="info-note">At a 0.7 threshold, two of these three detection rows remain. Rows are not individual fish counts, and a track is not proof of a unique animal.</p>
+                    </figure>
+                    <ol class="list-decimal pl-5 space-y-2 mb-4 text-sm">
+                        <li>Launch your NOAA workstation using the appropriate guide in Module 2 or the access steps below. Open its terminal (for example, the Terminal tab in RStudio). Confirm Git and Python 3.8+ are installed with <code>git --version</code> and <code>python3 --version</code> on Linux/macOS, or <code>python --version</code> on Windows.</li>
+                        <li>Clone this course with <code>git clone https://github.com/kelseylmartin/OSI-Induction.git</code>, then run <code>cd OSI-Induction</code> and <code>cd labs/tracks</code>. If you already have the course repository, open its root and run <code>cd labs/tracks</code>. The checkout must contain the lab; ask the course owner for the revision if it is missing.</li>
+                        <li>Run <code>python analyze_tracks.py data/synthetic_tracks.json</code> (use <code>python3</code> on Linux/macOS). Expect 4 images, 7 detections, and 3 track/category groups. Open the generated <code>output/track_summary.csv</code> on that machine.</li>
+                        <li>Run <code>python analyze_tracks.py data/synthetic_tracks.json --threshold 0.7 --output output/threshold_07.csv</code>. Compare the two CSV files; 4 detections in 2 track/category groups remain. Try changing the script as explained in the guide.</li>
+                    </ol>
+                    <p class="mb-4 text-sm">The <a href="labs/tracks/guide.html" class="text-blue-400 underline hover:text-blue-300">complete lab guide</a> includes setup, troubleshooting, optional Jupyter and Optics R instructions, and explanations of the output. The lab runs without cloud credentials; the example image names are placeholders, not actual imagery. Keep real NOAA data in approved locations.</p>
                     
                     <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">1. Accessing OCIO Workstations</h4>
                     <p class="mb-4 text-sm">Similar to the OSI workstations, you can access OCIO-managed environments for downstream data processing:</p>
@@ -575,71 +949,33 @@ my-project-bucket/
                         <li><strong>Jupyter Notebooks:</strong> Ideal for Python-based <code>pandas</code> analysis and interactive model debugging.</li>
                         <li><strong>Positron:</strong> Posit's next-generation IDE that handles both Python and R beautifully.</li>
                     </ul>
-                    <p class="mb-4 text-sm">Your cloud buckets (e.g., <code>gs://ggn-nmfs-osi-dev-1-data</code>) can be mounted directly to these environments or accessed via SDKs (like <code>googleCloudStorageR</code>), keeping your data securely in the cloud ecosystem.</p>
-                    <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">3. Mounting GCS Buckets via Terminal</h4>
-<p class="mb-4 text-sm">The code below is an example of how to mount a google cloud bucket directly in an RStudio workstations. Copy and save this code in a script and then paste it into the terminal. You will have to mount the bucket each time you log into the workstation. Paste all of this code in the terminal and follow the instructions to authenticate your Google account.</p>
-<p class="mb-4 text-sm">Be sure to change <code class="language-bash">BUCKET_NAME</code> in line 6 with the name of your bucket.</p>
-<pre class="text-xs my-8 border border-slate-600 shadow-2xl bg-black rounded-lg p-5"><code class="language-bash"># Terminal code for mounting Google Cloud Buckets to Google Cloud Workstations
-# Author: Alexandra Norelli with Gemini assistance for R to BASH translations.  
-
-# Define your bucket and the mount point.
-# replace "nmfs-opensci" with your bucket name
-# The $HOME symbol is a shortcut for your home directory, so this will create the folder at /home/your_username/my_gcs_bucket.
-BUCKET_NAME="ggn-nmfs-osi-dev-1-data"
-MOUNT_POINT="$HOME/my_gcs_bucket"
-
-# --- Authentication ---
-# This command authenticates your user account with Google Cloud.
-# You'll be prompted to open a browser to complete the login process.
-echo "Running gcloud authentication. Please follow the instructions to log in in your browser."
-gcloud auth application-default login --no-launch-browser
-
-# --- Installation and Setup (Run only once) ---
-# Create the mount point if it doesn't exist.
-# Since this directory is in your home folder, you don't need \`sudo\` to create it.
-if [ ! -d "$MOUNT_POINT" ]; then
+                    <p class="mb-4 text-sm">Use the approved CLI or language client to list, copy, or read specific objects where possible. A GCS FUSE mount is an optional interface for software that requires file-like paths; it is not the bucket itself and may require a preconfigured workstation, additional setup, and compatible permissions. A successful mount does not change your current working directory. Use <code>pwd</code> and <code>ls</code> to see where you are.</p>
+                    <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">3. Optional GCS FUSE mounting</h4>
+<p class="mb-4 text-sm">Mounting is optional. Do not install packages or run authentication commands from a copied snippet without your workstation administrator's instructions. If the workstation is already configured for GCS FUSE and your project requires a mount, use the approved guide. The minimal syntax below assumes that setup and permissions are already in place; it does not install software or grant access.</p>
+<p class="mb-4 text-sm">Replace both placeholders with the exact bucket and local mount path approved for your project. Do not use a personal bucket for NOAA data.</p>
+<pre class="text-xs my-8 border border-slate-600 shadow-2xl bg-black rounded-lg p-5"><code class="language-bash"># Optional only: use when GCS FUSE is preconfigured and approved.
+BUCKET_NAME="YOUR_APPROVED_BUCKET"
+MOUNT_POINT="$HOME/your-approved-mount"
 mkdir -p "$MOUNT_POINT"
-fi
-
-# Add the Google Cloud GPG key to your system's trusted keys.
-# This is a critical step to verify the authenticity of the packages.
-curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/gcsfuse.gpg
-
-# Add the GCS FUSE repository to your system's sources list.
-echo "deb [signed-by=/etc/apt/trusted.gpg.d/gcsfuse.gpg] https://packages.cloud.google.com/apt gcsfuse-\`lsb_release -c -s\` main" | sudo tee /etc/apt/sources.list.d/gcsfuse.list &gt; /dev/null
-
-# Update the package list to include the new repository.
-echo "Updating package list..."
-sudo apt-get update
-
-# Install gcsfuse.
-echo "Installing gcsfuse..."
-sudo apt-get install -y gcsfuse
-
-# --- Mounting the Bucket ---  you might only need to run this if restarting a workstation
-# Use the gcsfuse tool to mount the bucket to the specified mount point.
-# The mount point is in your home directory, so \`sudo\` is no longer needed.
-echo "Mounting the bucket..."
 gcsfuse --implicit-dirs "$BUCKET_NAME" "$MOUNT_POINT"
-
-echo "Mounting complete. You can now access the bucket contents at $MOUNT_POINT"
-
-# Optional: List the contents to verify the mount was successful.
+mountpoint "$MOUNT_POINT"
 ls -l "$MOUNT_POINT"</code></pre>
+                    <p class="mb-4 text-sm">When you use <code>gcloud storage cp</code>, the copied file is local to the machine where the command ran; that is different from a bucket mount. If a team-approved workflow specifically requires GCS FUSE, use its maintained setup guide or a preconfigured image rather than pasting package-installation commands with <code>sudo</code>. After running the mount command in a real Bash terminal, inspect errors and run <code>mountpoint "$MOUNT_POINT"</code>: a successful check reports that the path is a mountpoint; a failure reports that it is not. Only after a successful check, <code>ls -l "$MOUNT_POINT"</code> shows accessible entries, which could be empty if no objects are visible. A mount does not change your current working directory or prove every object is available. If either check fails, stop and share the error without credentials with your administrator.</p>
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">4. Linking Your GitHub Repository</h4>
                     <p class="mb-4 text-sm">You should never write unversioned analysis scripts. To link your lab's GitHub repository to your Cloud IDE:</p>
                     <ul class="list-disc pl-5 space-y-2 mb-4 text-sm">
                         <li>Open the terminal within your IDE (e.g., the RStudio Terminal tab).</li>
                         <li>Use <code>git clone</code> to pull down your analysis repository. Alternatively, you can open a New Project in the Project dropdown in the top-right, select Version Control, and then select Git.</li>
-                        <li><strong>Authentication:</strong> Because cloud workstations are separate from your laptop, you will need to authenticate using a GitHub Personal Access Token (PAT) or by generating a new SSH key pair on the workstation and adding the public key to your GitHub settings.</li>
+                        <li><strong>Authentication:</strong> A workstation is separate from your laptop and may need its own GitHub authorization. Follow your organization's approved method; never paste a token into a shared command, notebook, Dockerfile, or repository, and do not reuse private keys across machines.</li>
                     </ul>
                 `,
-                exercisePrompt: "<p><strong>Scenario:</strong> You pulled down an analysis script via <code>git clone</code>, but you need to run it in a Virtual Environment so its dependencies don't conflict with your global system packages.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li>Create a python virtual environment named <code>optics_env</code>: <code>python -m venv optics_env</code></li><li>Activate the virtual environment: <code>source optics_env/bin/activate</code></li><li>Safely install the project requirements: <code>pip install -r requirements.txt</code></li></ol>",
+                exercisePrompt: "<p><strong>Real hands-on lab:</strong> Follow the synthetic tracks lab directions in Learning Material or the <a href='labs/tracks/guide.html' class='text-blue-400 underline'>complete lab guide</a>. Run real Python commands, edit a script, and optionally use Jupyter or R. This simulator does not execute the lab or track its completion.</p><p class='mt-3'><strong>Optional simulator practice:</strong> Practice locating an evaluation CSV. Check the current folder, list the example prefix, create a local results folder, and copy one sample object.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li><code>pwd</code></li><li><code>gcloud storage ls gs://YOUR_APPROVED_BUCKET/evaluation/</code></li><li><code>mkdir -p ./results</code></li><li><code>gcloud storage cp gs://YOUR_APPROVED_BUCKET/evaluation/summary.csv ./results/</code></li></ol><p class='mt-2 text-slate-400'>This simulator does not authenticate or copy files. Use approved locations for real operations.</p>",
                 terminalType: "bash",
-                expectedCommands: [/^python\s+-m\s+venv\s+optics_env$/, /^source\s+optics_env\/bin\/activate$/, /^pip\s+install\s+-r\s+requirements\.txt$/],
-                successMsg: "Virtual environment deployed! Your workspace is isolated and ready for data analysis without breaking legacy pipelines.",
-                hint: "1. python -m venv optics_env | 2. source optics_env/bin/activate | 3. pip install -r requirements.txt"
+                expectedCommands: [/^pwd$/, /^gcloud\s+storage\s+ls\s+gs:\/\/YOUR_APPROVED_BUCKET\/evaluation\/?$/, /^mkdir\s+-p\s+(?:\.\/)?results$/, /^gcloud\s+storage\s+cp\s+gs:\/\/YOUR_APPROVED_BUCKET\/evaluation\/summary\.csv\s+(?:\.\/)?results\/?$/],
+                successMsg: "Read/copy sequence complete in the example. A bucket is still separate from your working directory; check the real command's result before analyzing the file.",
+                commandOutputs: ["/home/user/project", "gs://YOUR_APPROVED_BUCKET/evaluation/summary.csv\\ngs://YOUR_APPROVED_BUCKET/evaluation/run_metrics.json", "", "Copying gs://YOUR_APPROVED_BUCKET/evaluation/summary.csv to file://results/summary.csv\\nCompleted files 1/1 | 24.0 KiB"],
+                hint: "1. pwd | 2. gcloud storage ls gs://YOUR_APPROVED_BUCKET/evaluation/ | 3. mkdir -p ./results | 4. gcloud storage cp gs://YOUR_APPROVED_BUCKET/evaluation/summary.csv ./results/"
             },
             {
                 id: 'eval-metrics',
@@ -648,10 +984,19 @@ ls -l "$MOUNT_POINT"</code></pre>
                 description: "Move beyond simple accuracy. Interpret confusion matrices, Precision-Recall curves, and calculate F1.",
                 learnContent: `
                     <h3 class="text-2xl font-bold text-white mb-4 border-b border-slate-700 pb-2">Lecture 9: When "Standard" Metrics Fail</h3>
-                    <p class="mb-4">In ecology, standard accuracy is misleading. If 99% of your video is empty water, a model that simply guesses "empty" every time is 99% accurate, but utterly useless for finding fish. We must use targeted metrics.</p>
+                    <p class="mb-4">In ecology, overall accuracy can be misleading. If nearly every frame is empty water, a model that always predicts "empty" can appear accurate while missing every fish. Review per-class metrics and actual examples, including false positives and false negatives.</p>
                     
                     <h4 class="text-lg font-semibold text-teal-300 mb-2 mt-6">1. Precision, Recall, and the F1-Score</h4>
                     <p class="mb-2 text-sm">We categorize predictions into True Positives (TP), False Positives (FP), and False Negatives (FN). </p>
+                    <figure class="infographic">
+                        <figcaption>Example: what did the model find and miss?</figcaption>
+                        <div class="info-detection">
+                            <div><span class="info-badge" aria-hidden="true">8</span><strong>True positives</strong><span>8 reference fish correctly detected.</span></div>
+                            <div><span class="info-badge amber" aria-hidden="true">2</span><strong>False positives</strong><span>2 reported detections not supported by the reference.</span></div>
+                            <div><span class="info-badge violet" aria-hidden="true">4</span><strong>False negatives</strong><span>4 reference fish missed by the model.</span></div>
+                        </div>
+                        <p class="info-note"><strong>Precision:</strong> 8 of 10 reported detections were correct = 80%. <strong>Recall:</strong> 8 of 12 reference fish were found ≈ 67%. This illustrative example assumes predictions have already been matched to independent reviewed references.</p>
+                    </figure>
                     <ul class="list-disc pl-5 space-y-2 mb-4 text-sm">
                         <li><strong>Precision:</strong> When the model flags a fish, how often is it actually a fish? $$\\frac{TP}{TP + FP}$$</li>
                         <li><strong>Recall:</strong> Out of all the actual fish in the video, how many did the model find? $$\\frac{TP}{TP + FN}$$</li>
@@ -660,10 +1005,15 @@ ls -l "$MOUNT_POINT"</code></pre>
                     </ul>
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">2. The Confusion Matrix & Taxa-Specific Bias</h4>
-                    <p class="mb-4 text-sm">Aggregate (macro) metrics hide flaws. Your model might have a 90% overall F1-score, but a 10% score on a specific endangered species. A <strong>Confusion Matrix</strong> plots true classes against predicted classes, allowing you to see exactly which taxa the model is confusing with one another. Always evaluate metrics per-category!</p>
+                    <p class="mb-4 text-sm">A <strong>Confusion Matrix</strong> compares reference labels (rows here) with model predictions (columns here). Its diagonal contains correct predictions; off-diagonal cells show which classes are confused. Report per-class metrics and sample counts: a high score from a handful of examples is uncertain, and aggregate scores can hide poor performance for a rare class.</p>
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">3. Out-of-Sample Testing</h4>
                     <p class="mb-4 text-sm">Does your model work in a new environment? Testing on data that is highly correlated to your training set (e.g., same lighting, same day) yields overconfident metrics. A true test set must contain "hard" out-of-sample data (e.g., a different reef system or different turbidity levels).</p>
+
+                    <h4 class="text-lg font-semibold text-teal-300 mb-2">4. Evaluate with the Optics R package</h4>
+                    <p class="mb-3 text-sm">The developing <a href="https://kelseylmartin.github.io/OSI_Model_Performance/" class="text-blue-400 underline hover:text-blue-300" target="_blank" rel="noopener">Optics R package</a> helps standardize detections, compare model counts with human-reviewed reference data, explore thresholds, and create performance reports and plots. See the <a href="https://github.com/kelseylmartin/OSI_Model_Performance/tree/main/Optics" class="text-blue-400 underline hover:text-blue-300" target="_blank" rel="noopener">package repository</a> for current installation instructions and examples.</p>
+                    <p class="mb-3 text-sm">Start with the Module 8 lab's optional R walkthrough: it reads the synthetic KWCOCO-style file using <code>read_kwcoco()</code> and inspects predictions. For actual evaluation, obtain independent reviewed truth, match identifiers and categories, then follow the documented <code>align_counts()</code> and metric or threshold-summary workflows. Choose frame-level or video/MaxN grouping to suit the question. Model confidence and track totals alone are not precision or recall.</p>
+                    <p class="mb-4 text-sm">For still images, use stable image identifiers and an image-level reference rather than assuming tracks or video MaxN exist. The package documents <code>read_viame_csv(..., id_schema = "image_path")</code> for a supported VIAME format and ice-seal-specific helpers. Check the reader against your actual output. The provided tracks example lacks the video references used by the documented KWCOCO reader and contains category keypoints; validate imported counts and IDs and ask the maintainer about compatibility rather than silently changing source data.</p>
 
                     <h4 class="text-xl font-bold text-white mt-8 mb-2">Common Language & Glossary</h4>
                     <div class="bg-slate-900 p-4 rounded-lg border border-slate-700">
@@ -672,6 +1022,14 @@ ls -l "$MOUNT_POINT"</code></pre>
                             <dd class="glossary-dd">Macro averages calculate metrics for each class independently, treating all classes equally. Micro averages aggregate all TPs and FPs across all classes, which is heavily influenced by the most common species.</dd>
                             <dt class="glossary-dt">Calibration</dt>
                             <dd class="glossary-dd">Checking if a model's predicted confidence score matches reality (e.g., if it predicts a fish with 80% confidence, is it correct 80% of the time?).</dd>
+                            <dt class="glossary-dt">True positive (TP)</dt>
+                            <dd class="glossary-dd">A reference target that the model correctly detected as that target class.</dd>
+                            <dt class="glossary-dt">False positive (FP)</dt>
+                            <dd class="glossary-dd">A prediction for a class that is not supported by the reference labels; it can lead to over-counting.</dd>
+                            <dt class="glossary-dt">False negative (FN)</dt>
+                            <dd class="glossary-dd">A reference target the model failed to detect; it can lead to under-counting.</dd>
+                            <dt class="glossary-dt">mAP</dt>
+                            <dd class="glossary-dd">Mean Average Precision: a detection summary across classes and confidence/overlap thresholds. Check the metric definition and evaluation settings before comparing reported mAP values.</dd>
                         </dl>
                     </div>
                 `,
@@ -692,6 +1050,7 @@ True_GG   |    0    |    0    |    4
                 terminalType: "python",
                 expectedCommands: [/^tp\s*,\s*fp\s*,\s*fn\s*=\s*85\s*,\s*30\s*,\s*35$/, /^p\s*,\s*r\s*=\s*tp\/\(tp\+fp\)\s*,\s*tp\/\(tp\+fn\)$/, /^print\(\s*2\s*\*\s*\(\s*[pP]\s*\*\s*[rR]\s*\)\s*\/\s*\(\s*[pP]\s*\+\s*[rR]\s*\)\s*\)$/],
                 successMsg: "Correct! The model's F1-Score for Red Snapper is roughly 0.72. Scripting these calculations allows you to process entire matrices instantly.",
+                commandOutputs: ["", "", "0.7228915662650602"],
                 hint: "1. tp, fp, fn = 85, 30, 35 | 2. p, r = tp/(tp+fp), tp/(tp+fn) | 3. print(2 * (p * r) / (p + r))"
             },
             {
@@ -701,12 +1060,42 @@ True_GG   |    0    |    0    |    4
                 description: "Useful links, documents, and webpages",
                 learnContent: `
                     <h3 class="text-2xl font-bold text-white mb-4 border-b border-slate-700 pb-2">Resources & SOPs</h3>
-                    <p class="mb-4">Here are some helpful links and documents that walk you through how to access, use, and interact with the OSI tools.</p>
-                    <p class="mb-4"><a href="https://nmfs-ost.github.io/optics-si-docs" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">OSI Webpage:</a> Here you will find usefull background information about the Optics Strategic Initiative along with more in-depth detail about our mission</p>
+                    <p class="mb-4">Use the current OSI docs and project SOPs as the source of truth for access, approved commands, bucket names, schemas, and environment-specific instructions. Public documentation may contain draft or placeholder sections, so confirm operational details with the responsible owner.</p>
+                    <p class="mb-4"><a href="https://nmfs-ost.github.io/optics-si-docs/content/00_welcome.html" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">OSI documentation hub:</a> Start with the initiative overview and pipeline workflow, then consult the relevant hardware, software, cloud storage, processing, model, and shared-vocabulary pages.</p>
+                    <ul class="list-disc pl-5 space-y-2 mb-4 text-sm">
+                        <li><a href="https://nmfs-ost.github.io/optics-si-docs/content/osi/01_overview.html" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">OSI overview and roles</a> — scope, operating model, and ownership.</li>
+                        <li><a href="https://nmfs-ost.github.io/optics-si-docs/content/osi/02_pipelines.html" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Pipeline stages and gates</a> — data, annotation, evaluation, and release checks.</li>
+                        <li><a href="https://nmfs-ost.github.io/optics-si-docs/content/osi/03_hardware_camera_info.html" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Hardware and camera information</a> — capture metadata and image-quality checks.</li>
+                        <li><a href="https://nmfs-ost.github.io/optics-si-docs/content/osi/04_software_tools.html" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Software and tools</a> — annotation, training, data-management, and reporting options.</li>
+                        <li><a href="https://nmfs-ost.github.io/optics-si-docs/content/osi/05_cloud_storage.html" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Cloud storage layout</a> — raw, staged, annotations, training, evaluation, releases, and archive.</li>
+                        <li><a href="https://nmfs-ost.github.io/optics-si-docs/content/osi/05a_cloud_storage.html" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Choosing cloud storage types</a> — object, block, and file storage tradeoffs.</li>
+                        <li><a href="https://nmfs-ost.github.io/optics-si-docs/content/osi/06_cloud_processing_viame_web_app.html" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">VIAME and Girder processing</a> — access roles and result checks.</li>
+                        <li><a href="https://nmfs-ost.github.io/optics-si-docs/content/osi/07_viame_ultralytics_models.html" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">VIAME and Ultralytics models</a> — model workflow and starter repositories.</li>
+                        <li><a href="https://nmfs-ost.github.io/optics-si-docs/content/osi/08_bring_your_own_model.html" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Bring a model to OSI</a> — intake package, compatibility, and deployment handoff.</li>
+                        <li><a href="https://nmfs-ost.github.io/optics-si-docs/content/osi/11_shared_vocabulary.html" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Shared vocabulary</a> — terms for datasets, models, evaluation, and DAGs.</li>
+                        <li><a href="https://nmfs-ost.github.io/optics-si-docs/content/osi/09_optics_si_main_reference.html" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Optics SI main standards</a> — links to program-wide governance and operating standards.</li>
+                        <li><a href="https://nmfs-ost.github.io/optics-si-docs/content/osi/10_optics_si_toolbox_scope.html" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Optics SI toolbox scope</a> — reusable scripts, templates, and validation utilities.</li>
+                    </ul>
+
+                    <h4 class="text-lg font-semibold text-teal-300 mb-2">Who owns each handoff?</h4>
+                    <ul class="list-disc pl-5 space-y-1 mb-4 text-sm">
+                        <li><strong>Data owner/steward:</strong> source imagery, metadata, access, and dataset version.</li>
+                        <li><strong>Annotation lead/reviewer:</strong> label policy, annotation QA, and export validation.</li>
+                        <li><strong>Model developer:</strong> training configuration, evaluation, and model card.</li>
+                        <li><strong>Operations lead:</strong> cloud access, pipeline deployment, release paths, and maintenance.</li>
+                    </ul>
+                    <p class="mb-2 text-sm">For deeper background, the same documentation site also includes:</p>
+                    <ul class="list-disc pl-5 space-y-1 mb-4 text-sm">
+                        <li><a href="https://nmfs-ost.github.io/optics-si-docs/content/01_module/02_ml_model_lifecycle.html" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Model lifecycle and experimentation</a></li>
+                        <li><a href="https://nmfs-ost.github.io/optics-si-docs/content/02_module/01_best_practices_for_annotation.html" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Annotation consistency and occlusion guidance</a></li>
+                        <li><a href="https://nmfs-ost.github.io/optics-si-docs/content/03_module/02_dataset_prep.html" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Dataset preparation and split concepts</a></li>
+                        <li><a href="https://nmfs-ost.github.io/optics-si-docs/content/04_module/04_model_eval.html" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Model evaluation and failure analysis</a></li>
+                        <li><a href="https://nmfs-ost.github.io/optics-si-docs/content/04_module/00_model_deployment.html" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Model deployment options</a></li>
+                    </ul>
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">How to Gain Access</h4>
                     <ul class="list-disc pl-5 space-y-2 mb-4 text-sm">
-                    <li><a href="https://apps-st.fisheries.noaa.gov/jira/servicedesk/customer/portal/14/user/login?destination=portal%2F14" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">JIRA Ticket:</a> Needed to gain access to <strong>OSI workstations</strong>, <strong>OCIO workstations</strong>, and <strong>data buckets</strong>.</li>
+                    <li><a href="https://apps-st.fisheries.noaa.gov/jira/servicedesk/customer/portal/14/user/login?destination=portal%2F14" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">JIRA Ticket:</a> Request resource-specific access or support for <strong>OSI workstations</strong>, <strong>OCIO workstations</strong>, or <strong>data buckets</strong> if needed.</li>
                     <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScUErQURDotb8glOJjDkASTjxfznTS4FHklCrjiVeNsdvUWkw/viewform?usp=dialog" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Optics Environment Issues Report:</a> Submit a form to gain access to Airflow DAG. Also use this form to report any issues that you have had with either the VIAME or DAG the environments.</li>
                     </ul>
             
@@ -715,7 +1104,7 @@ True_GG   |    0    |    0    |    4
                         <li><a href="https://docs.google.com/document/d/1f9GYO564yCH4Z6yofDLJ6ti4yBlv-KtBCfPvIAzBunc/edit?tab=t.0#heading=h.9nfu7k9muaju" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Airflow & Cloud Batch Optics Pipeline - User Guide:</a> Walks you through how to run your data through a model using Airflow.</li>
                         <li><a href="https://docs.google.com/document/d/1DrOIvt9l-owLrv3388qGjroTEtkEWoAfI7xjs3CZrv8/edit?tab=t.0#heading=h.bka726cftr42" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Build Standard Ultralytics and VIAME Models:</a> Guide for building your own ultralytics or VIAME models.</li>
                         <li><a href="https://docs.google.com/document/d/12fqDmZUKytkDYhLj-7FLqf-RxoFs1BMrfv8ihtv5Zlc/edit?tab=t.0" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Bring Your Own Trained VIAME Model to OSI:</a> Full end-to-end pipeline of how to open a workstation, docker your model, deploy it in Airflow, and run data through your new model.</li>
-                        <li><a href="https://docs.google.com/document/d/12fqDmZUKytkDYhLj-7FLqf-RxoFs1BMrfv8ihtv5Zlc/edit?tab=t.0" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">NOAA NMFS Optics Model Deployment Template ("Hello World"):</a> "Hello World" template for the full end-to-end pipeline.</li>
+                        <li><a href="https://github.com/csbrown-noaa/optics-models-hello-world" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">NOAA NMFS Optics Model Deployment Template ("Hello World"):</a> Starter repository for model onboarding examples.</li>
                         <li><a href="https://github.com/csbrown-noaa/optics-models-ultralytics-detection" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">NOAA NMFS Optics Model Deployment Template:</a> This repository is a starting template for deploying custom Ultralytics YOLO Computer Vision models into the Optics SI Airflow ecosystem on Google Cloud.</li>
                         <li><a href="https://github.com/csbrown-noaa/hierarchical_yolo_vertexai" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Hieracrchical YOLO Template:</a> Vertex AI-oriented hierarchical YOLO workflows for cloud training/deployment experiments.</li>
                     </ul> 
@@ -733,11 +1122,12 @@ True_GG   |    0    |    0    |    4
                     <li><a href="https://github.com/kelseylmartin/OSI_Model_Performance/tree/main/Optics" class="text-blue-400 underline hover:text-blue-300 transition-colors" target="_blank" rel="noopener">Github Link to Repository</a></li>
                     </ul>
                 `,
-                exercisePrompt: "<p><strong>Scenario:</strong> There is no terminal exercise for this module. Please review the documentation and SOPs linked in the Learning Material tab.</p>",
+                exercisePrompt: "<p><strong>Capstone: check the command-line context before you work.</strong> In your approved environment, confirm which account and project are active, then list a path that your project owner has authorized. This browser simulator does not show your real account or access any bucket.</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li>Check active Google Cloud CLI accounts: <code>gcloud auth list</code></li><li>Check the configured project: <code>gcloud config get-value project</code></li><li>List only an approved bucket path: <code>gcloud storage ls gs://YOUR_APPROVED_BUCKET/raw/</code></li></ol><p class='mt-2 text-slate-400'>If the account or project is unexpected, stop; do not copy, upload, train, or trigger a job. Confirm with the resource owner. Finish by writing down the dataset version, output location, model version, and person who reviews results.</p>",
                 terminalType: "bash",
-                expectedCommands: [/.*/], 
-                successMsg: "Review complete! You have successfully finished the course.",
-                hint: "Just type any key and press Enter to complete this module."
+                expectedCommands: [/^gcloud\s+auth\s+list$/, /^gcloud\s+config\s+get-value\s+project$/, /^gcloud\s+storage\s+ls\s+gs:\/\/YOUR_APPROVED_BUCKET\/raw\/?$/],
+                successMsg: "Capstone sequence complete. Confirm the real account, project, bucket, and authorization before any operation that changes or processes data.",
+                commandOutputs: ["Credentialed Accounts\\nACTIVE  ACCOUNT\\n*       [example account omitted]", "YOUR_APPROVED_PROJECT", "gs://YOUR_APPROVED_BUCKET/raw/sample_01.jpg\\ngs://YOUR_APPROVED_BUCKET/raw/manifest.csv"],
+                hint: "1. gcloud auth list | 2. gcloud config get-value project | 3. gcloud storage ls gs://YOUR_APPROVED_BUCKET/raw/"
             }
         ];
 
@@ -840,7 +1230,7 @@ True_GG   |    0    |    0    |    4
             if (type === 'math' || type === 'text') promptChar = ">";
             document.getElementById('terminal-prompt').innerText = promptChar;
             document.getElementById('terminal-input').value = "";
-            document.getElementById('terminal-output').innerHTML = '<div class="text-slate-500 mb-2">// Session initialized. Waiting for input...</div>';
+            document.getElementById('terminal-output').innerHTML = '<div class="text-slate-500 mb-2">// Simulator initialized. Commands are pattern-checked; example output is not from a real shell.</div>';
             
             const msg = document.getElementById('feedback-msg');
             msg.style.opacity = '0';
@@ -880,7 +1270,9 @@ True_GG   |    0    |    0    |    4
             const currentExpectedRegex = mod.expectedCommands[expectedCommandIndex];
 
             if (currentExpectedRegex.test(input)) {
+                const exampleOutput = mod.commandOutputs && mod.commandOutputs[expectedCommandIndex];
                 expectedCommandIndex++;
+                if (exampleOutput) appendToTerminal(exampleOutput.replace(/\\n/g, '\n'));
                 
                 if (expectedCommandIndex < mod.expectedCommands.length) {
                     appendToTerminal(`[System] Step ${expectedCommandIndex} complete. Awaiting next command...`);
