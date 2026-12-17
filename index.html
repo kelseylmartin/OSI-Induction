@@ -377,6 +377,8 @@
 
                     <h4 class="text-lg font-semibold text-teal-300 mb-2">2. Google Cloud Storage (GCS)</h4>
                     <p class="mb-4 text-sm">A GCS bucket stores objects addressed by <code>gs://bucket-name/path</code>; it is not a workstation folder. The Google Cloud CLI command <code>gcloud storage cp</code> copies objects between a bucket and the machine where that CLI command runs. For a local-to-bucket transfer, the local path must exist on your computer. For a bucket-to-local transfer, check the destination disk with <code data-copy data-copy-label="Linux/macOS command">df -h</code> on Linux/macOS (or Windows storage settings) and confirm access, data handling rules, and destination before copying.</p>
+                    <p class="mb-2 text-sm">Authorize your access to the google cloud:</p>
+                    <pre data-copy-label="Local terminal - authorization">gcloud auth application-default login</pre>
                     <p class="mb-2 text-sm">Choose only the transfer you intend to run. Use a local terminal with Google Cloud CLI installed and approved access; replace the example paths first.</p>
                     <p class="mb-2 text-sm">Copy one file from your computer to a bucket:</p>
                     <pre data-copy-label="Local terminal - upload one file">gcloud storage cp C:/Users/you/Desktop/sample.jpg gs://YOUR_BUCKET_NAME/raw/sample.jpg</pre>
